@@ -108,7 +108,7 @@ export default function Footer() {
                         {card.icon}
                       </span>
                       <div className="flex flex-col gap-1">
-                        <span className="font-bold text-xl sm:text-2xl text-ink">
+                        <span className="font-semibold text-xl sm:text-2xl text-ink">
                           {card.title}
                         </span>
                         <span
@@ -150,7 +150,7 @@ export default function Footer() {
                   style={{ width: "clamp(36px, 5vw, 56px)", height: "auto" }}
                 />
                 <span
-                  className="font-bold tracking-[-0.05em] text-ink"
+                  className="font-semibold tracking-[-0.04em] text-gradient"
                   style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
                 >
                   QXENITH
@@ -166,15 +166,15 @@ export default function Footer() {
                 우리는 존재할 가치가 있는 아이디어를 만들어냅니다.
               </span>
               <p className="text-ink/40 text-xs sm:text-sm mt-2 leading-relaxed max-w-sm">
-                We craft ideas worth existing — merging technology, design,
-                and purpose into digital experiences that matter.
+                A small studio for websites, products and brands, from the
+                first sketch to launch.
               </p>
             </div>
 
             {/* Nav + Social */}
             <div className="flex flex-col sm:flex-row gap-8 sm:gap-16">
               <div className="flex flex-col gap-2">
-                <span className="text-ink/50 font-mono text-[10px] sm:text-xs tracking-widest uppercase mb-2">
+                <span className="text-ink/40 text-xs font-medium mb-2">
                   Navigation
                 </span>
                 <div className="grid grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-1.5">
@@ -182,7 +182,7 @@ export default function Footer() {
                     <a
                       key={link.label}
                       href={link.href}
-                      className="text-ink/55 text-sm sm:text-base font-medium transition-colors duration-200 hover:text-[#06D6A0]"
+                      className="text-ink/55 text-sm sm:text-base font-medium transition-colors duration-300 hover:text-ink"
                     >
                       {link.label}
                     </a>
@@ -191,7 +191,7 @@ export default function Footer() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="text-ink/50 font-mono text-[10px] sm:text-xs tracking-widest uppercase mb-2">
+                <span className="text-ink/40 text-xs font-medium mb-2">
                   Connect
                 </span>
                 <div className="flex flex-col gap-1.5">
@@ -199,7 +199,7 @@ export default function Footer() {
                     <a
                       key={link.label}
                       href={link.href}
-                      className="text-ink/50 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-ink/70"
+                      className="text-ink/55 text-sm transition-colors duration-300 hover:text-ink/70"
                     >
                       {link.label}
                     </a>
@@ -215,7 +215,7 @@ export default function Footer() {
           className="relative z-[2] flex flex-col sm:flex-row items-center justify-between gap-3"
           style={{ padding: "clamp(12px, 1.5vw, 20px) clamp(16px, 3vw, 80px)", borderTop: "1px solid rgba(255,255,255,0.084)" }}
         >
-          <span className="text-[11px] text-ink/40 font-mono">
+          <span className="text-xs text-ink/40">
             &copy; 2026 QXENITH. All rights reserved.
           </span>
           <div className="flex gap-6">
@@ -223,7 +223,7 @@ export default function Footer() {
               <a
                 key={t}
                 href="#"
-                className="text-[11px] text-ink/40 font-mono transition-colors duration-200 hover:text-ink/55"
+                className="text-xs text-ink/40 transition-colors duration-300 hover:text-ink/55"
               >
                 {t}
               </a>

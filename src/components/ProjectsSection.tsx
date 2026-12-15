@@ -89,7 +89,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <span className="block font-semibold tracking-[-0.03em] text-ink/85 text-lg sm:text-2xl lg:text-3xl transition-colors duration-200 group-hover:text-[var(--accent)]">
+                      <span className="block font-semibold tracking-[-0.03em] text-ink/85 text-lg sm:text-2xl lg:text-3xl transition-colors duration-300 group-hover:text-ink">
                         {p.title}
                       </span>
                       <span
@@ -102,7 +102,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                   </div>
 
                   <div className="flex items-center gap-3 sm:gap-5">
-                    <span className="hidden sm:inline-flex rounded-full border border-ink/10 px-2.5 py-0.5 text-xs font-mono text-ink/55">
+                    <span className="hidden sm:inline-flex rounded-full border border-ink/10 px-2.5 py-0.5 text-xs text-ink/55">
                       {p.category}
                     </span>
                     <span className="text-ink/40 text-xs font-mono tabular-nums">

@@ -78,20 +78,20 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
                 <div
                   key={s.num}
                   data-reveal
-                  className="group relative overflow-hidden flex flex-col justify-between glass rounded-xl sm:rounded-2xl transition-[translate,border-color] duration-300 ease-out hover:-translate-y-0.5"
+                  className="group relative overflow-hidden flex flex-col justify-between glass press rounded-xl sm:rounded-2xl"
                   style={{ padding: "clamp(12px, 2vw, 28px)", ["--i" as string]: i + 2 }}
                 >
                   {/* Soft colour glow that appears on hover */}
                   <div
                     aria-hidden="true"
                     className="absolute -right-12 -top-12 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                    style={{ backgroundColor: `${c.color}40` }}
+                    style={{ backgroundColor: `${c.color}26` }}
                   />
 
                   <div className="relative flex items-start justify-between">
                     <span
-                      className="inline-flex items-center rounded-full px-2 py-0.5 font-mono text-[10px] sm:text-xs font-semibold"
-                      style={{ color: c.contrast, backgroundColor: `${c.color}1F` }}
+                      className="inline-flex items-center rounded-full px-2 py-0.5 font-mono text-[10px] sm:text-xs font-medium tabular-nums"
+                      style={{ color: c.color, backgroundColor: `${c.color}14` }}
                     >
                       {s.num}
                     </span>

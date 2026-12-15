@@ -480,7 +480,7 @@ export default function CircleMenu() {
                   style={{ width: "clamp(28px, 4vw, 44px)", height: "auto" }}
                 />
                 <span
-                  className="font-bold tracking-[-0.05em] text-ink"
+                  className="font-semibold tracking-[-0.04em] text-ink"
                   style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
                 >
                   QXENITH
@@ -510,17 +510,17 @@ export default function CircleMenu() {
                     e.preventDefault();
                     handleNavigate(item.href);
                   }}
-                  className="group flex items-start gap-3 text-ink transition-colors duration-200 hover:text-[#06D6A0]"
+                  className="group flex items-start gap-3 text-ink transition-colors duration-300 hover:text-[#06D6A0]"
                   style={{ opacity: 0 }}
                 >
                   <span
-                    className="font-mono text-xs sm:text-sm font-bold mt-1.5"
+                    className="font-mono text-xs sm:text-sm font-medium mt-1.5 tabular-nums"
                     style={{ color: ACCENT_COLORS[item.colorIdx] }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-col">
-                    <span className="font-bold text-base sm:text-2xl lg:text-3xl tracking-tight">
+                    <span className="font-semibold text-base sm:text-2xl lg:text-3xl tracking-tight">
                       {item.label}
                     </span>
                     <span

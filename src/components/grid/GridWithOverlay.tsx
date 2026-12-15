@@ -285,13 +285,13 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-bold tracking-[-0.065em] leading-[0.9] text-ink"
+                        className="font-semibold tracking-[-0.06em] leading-[0.9] text-gradient pb-[0.04em]"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
                       </span>
                       <span
-                        className={"font-extrabold tracking-tight text-ink"}
+                        className={"font-semibold tracking-tight text-ink/70"}
                         style={{
                           fontSize: "clamp(16px, 3vw, 60px)",
                           fontFamily: "var(--font-nanum-brush-script)",
@@ -319,13 +319,13 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-bold tracking-[-0.065em] leading-[0.9] text-[#0a0a0a]"
+                        className="font-semibold tracking-[-0.06em] leading-[0.9] text-[#0a0a0a]"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
                       </span>
                       <span
-                        className={"font-extrabold tracking-tight text-[#0a0a0a]"}
+                        className={"font-semibold tracking-tight text-[#0a0a0a]/80"}
                         style={{
                           fontSize: "clamp(16px, 3vw, 60px)",
                           fontFamily: "var(--font-nanum-brush-script)",
