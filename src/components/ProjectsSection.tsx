@@ -1,6 +1,5 @@
 "use client";
 
-import { VerticalBars } from "./color-bars";
 import { COLORS } from "./color-bars/types";
 import ArrowIcon from "./icons/ArrowIcon";
 
@@ -53,15 +52,6 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
         boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
       }}
     >
-        <VerticalBars
-          position="left"
-          scale={1}
-          startLabel={21}
-          direction="down"
-          hideOnMobile={true}
-          reverseColors={true}
-        />
-
         {/* Dot grid */}
         <div
           className="absolute inset-0"
@@ -91,9 +81,9 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
         />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col justify-center h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
+        <div className="relative z-10 flex flex-col justify-center h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
           {/* Section header */}
-          <div className="sm:ml-20 lg:ml-28" style={{ marginBottom: "clamp(12px, 2.5vw, 56px)" }}>
+          <div style={{ marginBottom: "clamp(12px, 2.5vw, 56px)" }}>
             <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
               Selected work
             </span>
@@ -115,7 +105,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
           </div>
 
           {/* Project list */}
-          <div className="flex flex-col sm:ml-20 lg:ml-28 max-w-4xl">
+          <div className="flex flex-col max-w-4xl">
             {PROJECTS.map((p, i) => (
               <div
                 key={p.title}

@@ -49,9 +49,9 @@ export function badgeSize(thickness: number): number {
 }
 
 /** How many badges fit on a path of this length at BADGE_SPACING. */
-export function badgeCount(length: number): number {
+export function badgeCount(length: number, max = MAX_BADGES): number {
   if (!Number.isFinite(length) || length <= 0) return MIN_BADGES;
-  return Math.min(MAX_BADGES, Math.max(MIN_BADGES, Math.round(length / BADGE_SPACING)));
+  return Math.min(max, Math.max(MIN_BADGES, Math.round(length / BADGE_SPACING)));
 }
 
 /** Evenly spread `count` positions (0..1) along a path, shifted by `raw`. */

@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { COLORS, SPEEDS } from "./color-bars/types";
-import { BadgeOnPath, badgeCount, badgeLabel, badgePositions, badgeSize, pathLength } from "./color-bars/badge";
-import { useMarquee } from "./color-bars/useMarquee";
+import { Bands, Band } from "./color-bars/Bands";
+import { useInView, useMarquee } from "./color-bars/useMarquee";
 import { useBarThickness } from "./color-bars/useBarThickness";
 
 /* ── Grid Motion items ── */
@@ -233,10 +233,16 @@ function AnimatedThread({
   thread: Thread; thickness: number; offset: number; visible: boolean;
 }) {
   const c = COLORS[thread.colorIdx];
-  const speed = SPEEDS[thread.colorIdx];
-  const raw = (offset * speed) % 1;
-  const positions = badgePositions(raw, badgeCount(pathLength(thread.d)));
-  const size = badgeSize(thickness);
+  const band: Band = {
+    id: thread.id,
+    color: c.color,
+    contrast: c.contrast,
+    track: thread.d,
+    body: { d: thread.d, width: thickness },
+    halo: true,
+    speed: SPEEDS[thread.colorIdx],
+    labelFirst: thread.id * 2 + 1,
+  };
 
   return (
     <g
@@ -245,19 +251,7 @@ function AnimatedThread({
         transition: `opacity 0.8s ease ${thread.enterDelay}s`,
       }}
     >
-      <path d={thread.d} fill="none" stroke={c.contrast} strokeWidth={thickness + 1.5} opacity={0.5} strokeLinecap="butt" strokeLinejoin="round" />
-      <path d={thread.d} fill="none" stroke={c.color} strokeWidth={thickness} opacity={0.9} strokeLinecap="butt" strokeLinejoin="round" />
-      <path d={thread.d} fill="none" stroke={c.contrast} strokeWidth={1} opacity={0.3} strokeDasharray="4 6" strokeLinecap="butt" />
-      {positions.map((p, j) => (
-        <BadgeOnPath
-          key={j}
-          d={thread.d}
-          t={p}
-          label={badgeLabel(thread.id * 2 + 1, j)}
-          contrast={c.contrast}
-          size={size}
-        />
-      ))}
+      <Bands bands={[band]} thickness={thickness} offset={offset} />
     </g>
   );
 }
@@ -269,7 +263,8 @@ export default function ThreadsSection() {
   const [visible, setVisible] = useState(false);
   const [threads, setThreads] = useState<Thread[]>([]);
   const thickness = useBarThickness();
-  const offset = useMarquee();
+  const inView = useInView(containerRef);
+  const offset = useMarquee(inView);
 
   // Generate threads
   useEffect(() => {
