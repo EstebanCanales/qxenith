@@ -13,7 +13,7 @@ export function Eyebrow({
   return (
     <span
       data-reveal
-      className={`inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface px-3 py-1 font-mono text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] text-ink/60 ${className}`}
+      className={`inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1 font-mono text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] text-ink/60 ${className}`}
     >
       <span
         aria-hidden="true"

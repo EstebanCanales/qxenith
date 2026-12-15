@@ -55,8 +55,8 @@ function LogoItem({
       style={{
         width: "clamp(72px, 9vw, 110px)",
         height: "clamp(72px, 9vw, 110px)",
-        backgroundColor: `${c.color}0A`,
-        border: `1px solid ${c.color}18`,
+        backgroundColor: `${c.color}10`,
+        border: `1px solid ${c.color}2E`,
         marginRight: "clamp(10px, 2vw, 20px)",
       }}
     >
@@ -67,8 +67,8 @@ function LogoItem({
         style={{
           width: "clamp(36px, 4.5vw, 56px)",
           height: "clamp(36px, 4.5vw, 56px)",
-          fill: c.contrast,
-          opacity: 0.8,
+          fill: c.color,
+          opacity: 0.85,
         }}
       >
         <path d={icon.path} />

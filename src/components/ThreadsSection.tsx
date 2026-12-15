@@ -335,8 +335,8 @@ export default function ThreadsSection() {
         className="w-full h-screen rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative flex flex-col"
         style={{
           backgroundColor: "var(--surface)",
-          border: "1px solid rgba(10,10,10,0.06)",
-          boxShadow: "0 1px 3px rgba(10,10,10,0.04)",
+          border: "1px solid rgba(255,255,255,0.084)",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.32)",
         }}
       >
         {/* Dot grid */}
@@ -344,7 +344,7 @@ export default function ThreadsSection() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
+              "radial-gradient(rgba(255,255,255,0.042) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -391,8 +391,8 @@ export default function ThreadsSection() {
                       <div
                         className="w-full h-full overflow-hidden rounded-[10px] flex items-center justify-center"
                         style={{
-                          backgroundColor: "rgba(10,10,10,0.03)",
-                          border: "1px solid rgba(10,10,10,0.06)",
+                          backgroundColor: "rgba(255,255,255,0.042)",
+                          border: "1px solid rgba(255,255,255,0.084)",
                         }}
                       >
                         {item.type === "image" ? (

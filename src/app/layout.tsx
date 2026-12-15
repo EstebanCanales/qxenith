@@ -8,8 +8,8 @@ import { Analytics } from "@vercel/analytics/next";
 const SITE_URL = "https://qxenith.com";
 
 export const viewport: Viewport = {
-  themeColor: "#f3f3f0",
-  colorScheme: "light",
+  themeColor: "#050608",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {

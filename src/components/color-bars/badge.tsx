@@ -165,7 +165,7 @@ export function BadgeOnPath({
           height: size,
           backgroundColor: "#ffffff",
           borderRadius: Math.min(4, size / 4),
-          boxShadow: glow ?? "0 1px 2px rgba(10,10,10,0.12)",
+          boxShadow: glow ?? "0 1px 3px rgba(0,0,0,0.5)",
           transform: scale !== 1 ? `scale(${scale})` : undefined,
         }}
       >

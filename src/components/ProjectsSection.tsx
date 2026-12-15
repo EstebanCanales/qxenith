@@ -50,11 +50,11 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
         backgroundColor: "var(--surface)",
-        border: connected ? "none" : "1px solid rgba(10,10,10,0.06)",
-        boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
+        border: connected ? "none" : "1px solid rgba(255,255,255,0.084)",
+        boxShadow: connected ? "none" : "0 1px 3px rgba(0,0,0,0.32)",
       }}
     >
-        <GridBackdrop at="80% 20%" />
+        <GridBackdrop at="80% 20%" glow={[2, 4]} />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-center h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
@@ -67,7 +67,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
           />
 
           {/* Project list */}
-          <ul className="relative flex flex-col max-w-4xl">
+          <ul className="glass relative flex flex-col max-w-4xl rounded-2xl sm:rounded-3xl px-4 sm:px-6 py-1">
             <li aria-hidden="true" data-reveal="draw" className="h-px bg-ink/[0.08] list-none" style={{ ["--d" as string]: "200ms" }} />
             {PROJECTS.map((p, i) => {
               const c = COLORS[p.colorIdx];
@@ -82,7 +82,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                   <span
                     aria-hidden="true"
                     className="absolute inset-y-0 -left-2 -right-2 sm:-left-4 sm:-right-4 -z-10 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    style={{ backgroundColor: `${c.color}12` }}
+                    style={{ backgroundColor: `${c.color}1F` }}
                   />
                   <div className="flex items-baseline gap-3 sm:gap-5">
                     <span className="font-mono text-xs font-medium text-ink/35 tabular-nums">

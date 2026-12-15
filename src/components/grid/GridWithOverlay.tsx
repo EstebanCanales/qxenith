@@ -272,7 +272,7 @@ export default function GridWithOverlay() {
                   <SegmentedText row={r} col={c} cols={COLS} rows={ROWS_GRID}>
                     <div className="relative flex flex-col justify-center items-center -mb-14">
                       <img
-                        src="/logos/logo-black.svg"
+                        src="/logos/logo-white.svg"
                         alt=""
                         aria-hidden="true"
                         className="absolute pointer-events-none select-none"
@@ -319,13 +319,13 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-bold tracking-[-0.065em] leading-[0.9] text-ink"
+                        className="font-bold tracking-[-0.065em] leading-[0.9] text-[#0a0a0a]"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
                       </span>
                       <span
-                        className={"font-extrabold tracking-tight text-ink"}
+                        className={"font-extrabold tracking-tight text-[#0a0a0a]"}
                         style={{
                           fontSize: "clamp(16px, 3vw, 60px)",
                           fontFamily: "var(--font-nanum-brush-script)",
@@ -361,7 +361,7 @@ export default function GridWithOverlay() {
               className="w-full rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative"
               style={{
                 backgroundColor: "var(--surface)",
-                border: "1px solid rgba(10,10,10,0.06)",
+                border: "1px solid rgba(255,255,255,0.084)",
                 ["--tube" as string]: TUBE_WIDTH,
               }}
             >

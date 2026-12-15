@@ -43,8 +43,8 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
         backgroundColor: "var(--surface)",
-        border: connected ? "none" : "1px solid rgba(10,10,10,0.06)",
-        boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
+        border: connected ? "none" : "1px solid rgba(255,255,255,0.084)",
+        boxShadow: connected ? "none" : "0 1px 3px rgba(0,0,0,0.32)",
       }}
     >
         {/* Intense top shadow — delimits the cut from above */}
@@ -53,12 +53,12 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
             className="absolute top-0 left-0 right-0 z-[4] pointer-events-none"
             style={{
               height: "clamp(80px, 15vh, 200px)",
-              background: "linear-gradient(to bottom, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.015) 40%, transparent 100%)",
+              background: "linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.12) 40%, transparent 100%)",
             }}
           />
         )}
 
-        <GridBackdrop at="15% 20%" />
+        <GridBackdrop at="15% 20%" glow={[0, 2]} />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col h-full" style={{ padding: "clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px)) clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
@@ -78,7 +78,7 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
                 <div
                   key={s.num}
                   data-reveal
-                  className="group relative overflow-hidden flex flex-col justify-between rounded-xl sm:rounded-2xl border border-ink/[0.08] bg-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-[0_18px_40px_-20px_rgba(10,10,10,0.25)]"
+                  className="group relative overflow-hidden flex flex-col justify-between glass rounded-xl sm:rounded-2xl transition-[translate,border-color] duration-300 ease-out hover:-translate-y-0.5"
                   style={{ padding: "clamp(12px, 2vw, 28px)", ["--i" as string]: i + 2 }}
                 >
                   {/* Soft colour glow that appears on hover */}
