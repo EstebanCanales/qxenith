@@ -67,14 +67,16 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
           />
 
           {/* Project list */}
-          <ul className="flex flex-col max-w-4xl border-t border-ink/[0.08]">
+          <ul className="relative flex flex-col max-w-4xl">
+            <li aria-hidden="true" data-reveal="draw" className="h-px bg-ink/[0.08] list-none" style={{ ["--d" as string]: "200ms" }} />
             {PROJECTS.map((p, i) => {
               const c = COLORS[p.colorIdx];
               return (
                 <li
                   key={p.title}
+                  data-reveal
                   className="group relative flex items-center justify-between cursor-pointer border-b border-ink/[0.08] transition-[padding] duration-300 ease-out hover:pl-2 sm:hover:pl-4"
-                  style={{ padding: "clamp(12px, 1.5vw, 22px) 0", ["--accent" as string]: c.contrast }}
+                  style={{ padding: "clamp(12px, 1.5vw, 22px) 0", ["--accent" as string]: c.contrast, ["--i" as string]: i + 2 }}
                 >
                   {/* Row highlight */}
                   <span

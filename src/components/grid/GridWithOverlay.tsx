@@ -12,6 +12,7 @@ import Overlay from "./Overlay";
 import GapTable6x6 from "./GapTable6x6";
 import SegmentedText from "./SegmentedText";
 import ScrollCursor from "../ScrollCursor";
+import ScrollProgress from "../ui/ScrollProgress";
 import ServicesSection from "../ServicesSection";
 import ThirdSection from "../ThirdSection";
 import ProjectsSection from "../ProjectsSection";
@@ -222,6 +223,7 @@ export default function GridWithOverlay() {
   return (
     <>
       <ScrollCursor scrollContainerRef={scrollRef} />
+      <ScrollProgress scrollRef={scrollRef} visible={expanded} />
       <div
         ref={scrollRef}
         data-scroll-container

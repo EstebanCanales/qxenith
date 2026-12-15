@@ -12,6 +12,7 @@ export function Eyebrow({
 }) {
   return (
     <span
+      data-reveal
       className={`inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface px-3 py-1 font-mono text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] text-ink/60 ${className}`}
     >
       <span
@@ -54,14 +55,17 @@ export default function SectionHeader({
     <div className={`flex flex-col ${alignCls}`} style={style}>
       <Eyebrow color={color}>{eyebrow}</Eyebrow>
       <h2
+        data-reveal="mask"
         className="mt-3 sm:mt-4 font-semibold text-ink leading-[0.95] tracking-[-0.045em] [text-wrap:balance]"
-        style={{ fontSize: size }}
+        style={{ fontSize: size, ["--d" as string]: "90ms" }}
       >
-        {title}
+        <span className="reveal-line">{title}</span>
       </h2>
       <span
+        data-reveal
         className="mt-2 block text-ink/45"
         style={{
+          ["--d" as string]: "260ms",
           fontSize: "clamp(14px, 2vw, 24px)",
           fontFamily: "var(--font-nanum-brush-script)",
         }}

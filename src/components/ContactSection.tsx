@@ -46,8 +46,9 @@ export default function ContactSection() {
           <Eyebrow color={COLORS[3].color}>Get in touch</Eyebrow>
 
           <h2
+            data-reveal
+            style={{ fontSize: "clamp(40px, 8vw, 112px)", ["--d" as string]: "100ms" }}
             className="mt-5 font-semibold text-ink leading-[0.92] tracking-[-0.05em]"
-            style={{ fontSize: "clamp(40px, 8vw, 112px)" }}
           >
             Let&apos;s build
             <br />
@@ -56,8 +57,9 @@ export default function ContactSection() {
               {/* Highlighter stroke behind the word */}
               <span
                 aria-hidden="true"
+                data-reveal="draw"
                 className="absolute inset-x-[-0.06em] bottom-[0.08em] h-[0.32em] rounded-sm"
-                style={{ backgroundColor: `${COLORS[0].color}66` }}
+                style={{ backgroundColor: `${COLORS[0].color}66`, ["--d" as string]: "700ms" }}
               />
             </span>
             <br />
@@ -65,8 +67,10 @@ export default function ContactSection() {
           </h2>
 
           <span
+            data-reveal
             className="text-ink/45 mt-4"
             style={{
+              ["--d" as string]: "300ms",
               fontSize: "clamp(16px, 2.5vw, 28px)",
               fontFamily: "var(--font-nanum-brush-script)",
             }}
@@ -77,6 +81,8 @@ export default function ContactSection() {
           {/* CTA */}
           <a
             href="mailto:hello@qxenith.com"
+            data-reveal
+            style={{ ["--d" as string]: "450ms" }}
             className="group mt-8 sm:mt-12 inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm sm:text-base font-medium text-surface shadow-[0_10px_30px_-10px_rgba(10,10,10,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(10,10,10,0.5)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             hello@qxenith.com
@@ -90,10 +96,12 @@ export default function ContactSection() {
 
           {/* Social links */}
           <div className="flex flex-wrap justify-center gap-2 mt-8 sm:mt-12">
-            {LINKS.map((link) => (
+            {LINKS.map((link, i) => (
               <a
                 key={link.label}
                 href={link.href}
+                data-reveal
+                style={{ ["--i" as string]: i, ["--d" as string]: "550ms" }}
                 className="rounded-full border border-ink/10 bg-surface px-4 py-1.5 text-xs sm:text-sm font-mono text-ink/60 transition-colors duration-200 hover:border-ink/25 hover:text-ink"
               >
                 {link.label}

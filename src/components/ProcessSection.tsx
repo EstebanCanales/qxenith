@@ -79,10 +79,12 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
           <ol className="relative grid grid-cols-2 sm:grid-cols-4 max-w-3xl" style={{ gap: "clamp(16px, 1.5vw, 24px)" }}>
             <span
               aria-hidden="true"
+              data-reveal="draw"
               className="hidden sm:block absolute left-[22px] right-[22px] top-[22px] h-px bg-ink/10"
+              style={{ ["--d" as string]: "250ms" }}
             />
-            {STEPS.map((s) => (
-              <li key={s.num} className="relative flex flex-col items-start gap-3">
+            {STEPS.map((s, i) => (
+              <li key={s.num} data-reveal style={{ ["--i" as string]: i + 2 }} className="relative flex flex-col items-start gap-3">
                 <div className="relative flex items-center justify-center">
                   <StepCircle num={s.num} colorIdx={s.colorIdx} />
                 </div>

@@ -3,6 +3,7 @@
 import { COLORS } from "./color-bars/types";
 import SectionHeader from "./ui/SectionHeader";
 import GridBackdrop from "./ui/GridBackdrop";
+import CountUp from "./ui/CountUp";
 
 const STATS = [
   { value: "50+", label: "Projects", labelKr: "프로젝트", colorIdx: 0 },
@@ -37,18 +38,19 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
 
           {/* Stats row: ink numbers, each with its colour as a thin rule */}
           <div className="grid grid-cols-2 sm:grid-cols-4 w-full max-w-3xl" style={{ gap: "clamp(16px, 2vw, 32px)" }}>
-            {STATS.map((s) => (
-              <div key={s.label} className="flex flex-col items-start sm:items-end text-left sm:text-right">
+            {STATS.map((s, i) => (
+              <div key={s.label} data-reveal style={{ ["--i" as string]: i + 2 }} className="flex flex-col items-start sm:items-end text-left sm:text-right">
                 <span
                   aria-hidden="true"
+                  data-reveal="draw"
                   className="mb-3 h-[3px] w-8 rounded-full"
-                  style={{ backgroundColor: COLORS[s.colorIdx].color }}
+                  style={{ backgroundColor: COLORS[s.colorIdx].color, ["--i" as string]: i + 3 }}
                 />
                 <span
                   className="font-semibold text-ink tracking-[-0.05em] leading-none tabular-nums"
                   style={{ fontSize: "clamp(36px, 5.5vw, 72px)" }}
                 >
-                  {s.value}
+                  <CountUp value={s.value} />
                 </span>
                 <span className="text-ink/60 font-medium text-sm sm:text-base mt-2">
                   {s.label}
@@ -64,14 +66,15 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
           </div>
 
           {/* Description */}
-          <p className="text-ink/55 text-sm sm:text-base leading-relaxed mt-8 sm:mt-10 max-w-lg text-left sm:text-right [text-wrap:pretty]">
+          <p data-reveal style={{ ["--d" as string]: "500ms" }} className="text-ink/55 text-sm sm:text-base leading-relaxed mt-8 sm:mt-10 max-w-lg text-left sm:text-right [text-wrap:pretty]">
             We craft digital experiences that merge cutting-edge technology
             with purposeful design. Every pixel, every interaction, every line
             of code is intentional.
           </p>
           <p
+            data-reveal
+            style={{ fontFamily: "var(--font-nanum-brush-script)", ["--d" as string]: "600ms" }}
             className="text-ink/45 text-sm sm:text-base mt-2 max-w-lg text-left sm:text-right"
-            style={{ fontFamily: "var(--font-nanum-brush-script)" }}
           >
             최첨단 기술과 의도적인 디자인이 만나는 디지털 경험을 만듭니다.
           </p>

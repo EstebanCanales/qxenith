@@ -72,13 +72,14 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
 
           {/* Services grid */}
           <div className="grid grid-cols-2 flex-1 max-w-4xl" style={{ gap: "clamp(8px, 1vw, 16px)" }}>
-            {SERVICES.map((s) => {
+            {SERVICES.map((s, i) => {
               const c = COLORS[s.colorIdx];
               return (
                 <div
                   key={s.num}
+                  data-reveal
                   className="group relative overflow-hidden flex flex-col justify-between rounded-xl sm:rounded-2xl border border-ink/[0.08] bg-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-[0_18px_40px_-20px_rgba(10,10,10,0.25)]"
-                  style={{ padding: "clamp(12px, 2vw, 28px)" }}
+                  style={{ padding: "clamp(12px, 2vw, 28px)", ["--i" as string]: i + 2 }}
                 >
                   {/* Soft colour glow that appears on hover */}
                   <div
