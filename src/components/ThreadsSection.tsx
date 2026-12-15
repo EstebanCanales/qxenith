@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { COLORS, SPEEDS, CIRCLE_SIZE } from "./color-bars/types";
+import { COLORS, SPEEDS } from "./color-bars/types";
+import { BadgeOnPath, badgeCount, badgeLabel, badgePositions, badgeSize, pathLength } from "./color-bars/badge";
 import { useMarquee } from "./color-bars/useMarquee";
 import { useBarThickness } from "./color-bars/useBarThickness";
 
@@ -53,7 +54,8 @@ interface Thread {
 
 function generateThreads(w: number, h: number, t: number): Thread[] {
   const threads: Thread[] = [];
-  const rc = 140;
+  // Bend radius: 140px, smaller on short sections so the top bends stay on screen
+  const rc = Math.min(140, Math.round(h * 0.15));
   const gap = t * 1.2;
   const startX = w * 0.6;
 
@@ -115,8 +117,9 @@ function generateThreads(w: number, h: number, t: number): Thread[] {
   }
 
   // 6 — Top → curve right → right edge (mid)
+  //     Own column left of the group, so it no longer overlaps threads 1 and 2
   {
-    const x = startX + gap * 0.5;
+    const x = startX - gap;
     const bendY = h * 0.5;
     threads.push({
       id: 5, colorIdx: 0, enterDelay: 0.24,
@@ -223,53 +226,6 @@ function generateThreads(w: number, h: number, t: number): Thread[] {
   return threads;
 }
 
-/* ── Badge on path ── */
-function edgeOpacity(t: number): number {
-  const fade = 0.05;
-  if (t < fade) return t / fade;
-  if (t > 1 - fade) return (1 - t) / fade;
-  return 1;
-}
-
-function BadgeOnPath({
-  d, t, label, contrast, size,
-}: {
-  d: string; t: number; label: string; contrast: string; size: number;
-}) {
-  const half = size / 2;
-  return (
-    <foreignObject
-      width={size}
-      height={size}
-      opacity={edgeOpacity(t) * 0.8}
-      style={{
-        offsetPath: `path("${d}")`,
-        offsetDistance: `${t * 100}%`,
-        offsetRotate: "0deg",
-        overflow: "visible",
-      }}
-      x={-half}
-      y={-half}
-    >
-      <div
-        className="flex items-center justify-center"
-        style={{
-          width: size, height: size,
-          backgroundColor: contrast, borderRadius: 4,
-          filter: "brightness(0.85)",
-        }}
-      >
-        <span
-          className="font-mono font-bold leading-none"
-          style={{ fontSize: size * 0.4, color: "rgba(255,255,255,0.6)" }}
-        >
-          {label}
-        </span>
-      </div>
-    </foreignObject>
-  );
-}
-
 /* ── Animated thread ── */
 function AnimatedThread({
   thread, thickness, offset, visible,
@@ -279,7 +235,8 @@ function AnimatedThread({
   const c = COLORS[thread.colorIdx];
   const speed = SPEEDS[thread.colorIdx];
   const raw = (offset * speed) % 1;
-  const positions = [0, 0.33, 0.66].map((g) => (raw + g) % 1);
+  const positions = badgePositions(raw, badgeCount(pathLength(thread.d)));
+  const size = badgeSize(thickness);
 
   return (
     <g
@@ -296,9 +253,9 @@ function AnimatedThread({
           key={j}
           d={thread.d}
           t={p}
-          label={String(thread.id * 3 + j + 1).padStart(2, "0")}
+          label={badgeLabel(thread.id * 2 + 1, j)}
           contrast={c.contrast}
-          size={CIRCLE_SIZE}
+          size={size}
         />
       ))}
     </g>
@@ -318,7 +275,12 @@ export default function ThreadsSection() {
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    setThreads(generateThreads(el.clientWidth, el.clientHeight, thickness));
+    const update = () => setThreads(generateThreads(el.clientWidth, el.clientHeight, thickness));
+    update();
+    // Rebuild when the section changes size (height alone too), not only when thickness does
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [thickness]);
 
   // Auto marquee animation

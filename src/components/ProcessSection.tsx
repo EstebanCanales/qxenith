@@ -72,9 +72,9 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
             corner="bottom-left"
             scale={1}
             vLen={250}
-            hLen={1400}
             baseR={80}
             reverseColors={false}
+            className="absolute"
           />
         </div>
         <div className="absolute top-0 left-0 w-full sm:hidden" style={{ height: 150 }}>
@@ -82,9 +82,9 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
             corner="bottom-left"
             scale={0.7}
             vLen={150}
-            hLen={500}
             baseR={50}
             reverseColors={false}
+            className="absolute"
           />
         </div>
 

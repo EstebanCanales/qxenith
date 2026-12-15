@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BarConfig, COLORS, SPEEDS, CIRCLE_SIZE } from "./types";
+import { BarConfig, COLORS, SPEEDS } from "./types";
+import { BadgeOnPath, EDGE_STROKE, badgeCount, badgePositions, badgeSize, edgePositions } from "./badge";
 import { useMarquee } from "./useMarquee";
 import { useBarThickness } from "./useBarThickness";
 
@@ -30,45 +31,6 @@ interface VerticalBarsProps {
   hideOnMobile?: boolean;
 }
 
-function edgeOpacity(t: number): number {
-  const fade = 0.05;
-  if (t < fade) return t / fade;
-  if (t > 1 - fade) return (1 - t) / fade;
-  return 1;
-}
-
-function BadgeOnPath({ d, t, label, contrast }: { d: string; t: number; label: string; contrast: string }) {
-  const half = CIRCLE_SIZE / 2;
-  return (
-    <foreignObject
-      width={CIRCLE_SIZE}
-      height={CIRCLE_SIZE}
-      opacity={edgeOpacity(t) * 0.8}
-      style={{
-        offsetPath: `path("${d}")`,
-        offsetDistance: `${t * 100}%`,
-        offsetRotate: "0deg",
-        overflow: "visible",
-      }}
-      x={-half}
-      y={-half}
-    >
-      <div
-        className="flex items-center justify-center"
-        style={{
-          width: CIRCLE_SIZE, height: CIRCLE_SIZE,
-          backgroundColor: contrast, borderRadius: 4,
-          filter: "brightness(0.85)",
-        }}
-      >
-        <span className="font-mono font-bold leading-none" style={{ fontSize: CIRCLE_SIZE * 0.4, color: "rgba(255,255,255,0.6)" }}>
-          {label}
-        </span>
-      </div>
-    </foreignObject>
-  );
-}
-
 function VerticalBarsSVG({
   bars, offset, thickness, direction, containerH,
 }: {
@@ -76,6 +38,9 @@ function VerticalBarsSVG({
 }) {
   const svgW = bars.length * thickness;
   const svgH = containerH || 1000;
+  const size = badgeSize(thickness);
+  const count = badgeCount(svgH);
+  const edges = edgePositions(bars.length, thickness);
 
   return (
     <svg
@@ -84,27 +49,28 @@ function VerticalBarsSVG({
       preserveAspectRatio="none" fill="none"
       style={{ display: "block", width: svgW, height: "100%" }}
     >
+      {bars.map((bar, i) => (
+        <rect key={`f${i}`} x={i * thickness} y={0} width={thickness} height={svgH} fill={bar.color} opacity={0.9} />
+      ))}
+      {/* One solid line per seam, coloured by the bar on its left (or the first bar) */}
+      {edges.map((x, k) => (
+        <line key={`e${k}`} x1={x} y1={0} x2={x} y2={svgH}
+          stroke={bars[Math.max(0, k - 1)].contrast} strokeWidth={EDGE_STROKE} opacity={0.5} />
+      ))}
       {bars.map((bar, i) => {
-        const x = i * thickness;
-        const cx = x + thickness / 2;
+        const cx = i * thickness + thickness / 2;
         const d = direction === "down"
           ? `M ${cx} 0 L ${cx} ${svgH}`
           : `M ${cx} ${svgH} L ${cx} 0`;
 
         const raw = (offset * bar.speed) % 1;
-        const positions = [0, 0.25, 0.5, 0.75].map((gap) => {
-          const p = (raw + gap) % 1;
-          return direction === "up" ? 1 - p : p;
-        });
+        const positions = badgePositions(raw, count).map((p) => (direction === "up" ? 1 - p : p));
 
         return (
           <g key={i}>
-            <rect x={x} y={0} width={thickness} height={svgH} fill={bar.color} opacity={0.9} />
-            <line x1={x} y1={0} x2={x} y2={svgH} stroke={bar.contrast} strokeWidth={1.5} opacity={0.5} />
-            <line x1={x + thickness} y1={0} x2={x + thickness} y2={svgH} stroke={bar.contrast} strokeWidth={1.5} opacity={0.5} />
             <line x1={cx} y1={0} x2={cx} y2={svgH} stroke={bar.contrast} strokeWidth={1} opacity={0.3} strokeDasharray="4 6" />
             {positions.map((p, j) => (
-              <BadgeOnPath key={j} d={d} t={p} label={bar.labels[j % bar.labels.length]} contrast={bar.contrast} />
+              <BadgeOnPath key={j} d={d} t={p} label={bar.labels[j % bar.labels.length]} contrast={bar.contrast} size={size} />
             ))}
           </g>
         );

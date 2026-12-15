@@ -125,8 +125,14 @@ export default function ScrollCursor({ scrollContainerRef }: Props) {
           fontWeight="600"
           textAnchor="start"
         >
-          <textPath href="#scroll-circle">
-            SCROLL DOWN &#x2022; SCROLL DOWN &#x2022;
+          {/* Trailing space keeps the seam as wide as the gap between repeats;
+              textLength spreads the letters over exactly one turn. */}
+          <textPath
+            href="#scroll-circle"
+            textLength={2 * Math.PI * R}
+            lengthAdjust="spacing"
+          >
+            {"SCROLL DOWN \u2022 SCROLL DOWN \u2022 "}
           </textPath>
         </text>
       </svg>

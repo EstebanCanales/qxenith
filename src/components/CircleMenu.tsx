@@ -397,8 +397,14 @@ export default function CircleMenu() {
               fontWeight="700"
               textAnchor="start"
             >
-              <textPath href="#menu-circle-path">
-                MENU &#x2022; MENU &#x2022; MENU &#x2022;
+              {/* Trailing space keeps the seam as wide as the gap between repeats;
+                  textLength spreads the letters over exactly one turn. */}
+              <textPath
+                href="#menu-circle-path"
+                textLength={2 * Math.PI * R}
+                lengthAdjust="spacing"
+              >
+                {"MENU \u2022 MENU \u2022 MENU \u2022 "}
               </textPath>
             </text>
           </svg>

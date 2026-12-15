@@ -1,195 +1,137 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COLORS, SPEEDS, CIRCLE_SIZE } from "./types";
+import { COLORS, SPEEDS } from "./types";
 import { useMarquee } from "./useMarquee";
 import { useBarThickness } from "./useBarThickness";
+import { BadgeOnPath, EDGE_STROKE, badgeCount, badgeLabel, badgePositions, badgeSize, pathLength } from "./badge";
+
+type Corner = "bottom-left" | "bottom-right" | "top-left" | "top-right";
 
 interface LShapeBarsProps {
-  corner?: "bottom-left" | "bottom-right" | "top-left" | "top-right";
+  corner?: Corner;
   scale?: number;
   vLen?: number;
+  /** Length of the horizontal leg. Leave it out to fill the parent's width. */
   hLen?: number;
+  /** Radius of the innermost bend. Shrinks on wide screens so the bend fits in vLen. */
   baseR?: number;
   reverseColors?: boolean;
+  className?: string;
 }
 
-function edgeOpacity(t: number): number {
-  const fade = 0.05;
-  if (t < fade) return t / fade;
-  if (t > 1 - fade) return (1 - t) / fade;
-  return 1;
-}
-
-function BadgeOnPath({
-  d, t, label, contrast, size,
-}: {
-  d: string; t: number; label: string; contrast: string; size: number;
-}) {
-  const half = size / 2;
-  return (
-    <foreignObject
-      width={size}
-      height={size}
-      opacity={edgeOpacity(t) * 0.8}
-      style={{
-        offsetPath: `path("${d}")`,
-        offsetDistance: `${t * 100}%`,
-        offsetRotate: "0deg",
-        overflow: "visible",
-      }}
-      x={-half}
-      y={-half}
-    >
-      <div
-        className="flex items-center justify-center"
-        style={{
-          width: size, height: size,
-          backgroundColor: contrast, borderRadius: 4,
-          filter: "brightness(0.85)",
-        }}
-      >
-        <span
-          className="font-mono font-bold leading-none"
-          style={{ fontSize: size * 0.4, color: "rgba(255,255,255,0.6)" }}
-        >
-          {label}
-        </span>
-      </div>
-    </foreignObject>
-  );
-}
+/** Shortest straight piece kept before the bend. */
+const MIN_LEG = 24;
 
 /* ------------------------------------------------------------------ */
-/*  Path builders — all arcs share one center, truly concentric       */
+/*  Path builders — every bend shares one center, so bars stay        */
+/*  concentric. `line(r)` is the open path at radius r (edges, center */
+/*  lines, badge tracks); `fill(rI, rO)` is the band between two radii. */
 /* ------------------------------------------------------------------ */
 
-function bottomLeft(
-  vLen: number, hLen: number, maxR: number,
-  rInner: number, rOuter: number, rCenter: number,
-) {
+interface LPaths {
+  fill: (rInner: number, rOuter: number) => string;
+  line: (r: number) => string;
+}
+
+function bottomLeft(vLen: number, hLen: number, maxR: number): LPaths {
   const cX = maxR;
   const cY = vLen - maxR;
   const xEnd = maxR + hLen;
-
-  const fill = [
-    `M ${cX - rOuter} 0`,
-    `L ${cX - rOuter} ${cY}`,
-    `A ${rOuter} ${rOuter} 0 0 0 ${cX} ${cY + rOuter}`,
-    `L ${xEnd} ${cY + rOuter}`,
-    `L ${xEnd} ${cY + rInner}`,
-    `L ${cX} ${cY + rInner}`,
-    rInner > 0
-      ? `A ${rInner} ${rInner} 0 0 1 ${cX - rInner} ${cY}`
-      : `L ${cX} ${cY}`,
-    `L ${cX - rInner} 0`,
-    `Z`,
-  ].join(" ");
-
-  const center = [
-    `M ${cX - rCenter} 0`,
-    `L ${cX - rCenter} ${cY}`,
-    `A ${rCenter} ${rCenter} 0 0 0 ${cX} ${cY + rCenter}`,
-    `L ${xEnd} ${cY + rCenter}`,
-  ].join(" ");
-
-  return { fill, center };
+  return {
+    fill: (rInner, rOuter) => [
+      `M ${cX - rOuter} 0`,
+      `L ${cX - rOuter} ${cY}`,
+      `A ${rOuter} ${rOuter} 0 0 0 ${cX} ${cY + rOuter}`,
+      `L ${xEnd} ${cY + rOuter}`,
+      `L ${xEnd} ${cY + rInner}`,
+      `L ${cX} ${cY + rInner}`,
+      rInner > 0 ? `A ${rInner} ${rInner} 0 0 1 ${cX - rInner} ${cY}` : `L ${cX} ${cY}`,
+      `L ${cX - rInner} 0`,
+      `Z`,
+    ].join(" "),
+    line: (r) => [
+      `M ${cX - r} 0`,
+      `L ${cX - r} ${cY}`,
+      r > 0 ? `A ${r} ${r} 0 0 0 ${cX} ${cY + r}` : "",
+      `L ${xEnd} ${cY + r}`,
+    ].join(" "),
+  };
 }
 
-function bottomRight(
-  vLen: number, hLen: number, maxR: number,
-  rInner: number, rOuter: number, rCenter: number,
-) {
+function bottomRight(vLen: number, hLen: number, maxR: number): LPaths {
   const cX = hLen;
   const cY = vLen - maxR;
-  const xStart = cX - hLen;
-
-  const fill = [
-    `M ${cX + rOuter} 0`,
-    `L ${cX + rOuter} ${cY}`,
-    `A ${rOuter} ${rOuter} 0 0 1 ${cX} ${cY + rOuter}`,
-    `L ${xStart} ${cY + rOuter}`,
-    `L ${xStart} ${cY + rInner}`,
-    `L ${cX} ${cY + rInner}`,
-    rInner > 0
-      ? `A ${rInner} ${rInner} 0 0 0 ${cX + rInner} ${cY}`
-      : `L ${cX} ${cY}`,
-    `L ${cX + rInner} 0`,
-    `Z`,
-  ].join(" ");
-
-  const center = [
-    `M ${cX + rCenter} 0`,
-    `L ${cX + rCenter} ${cY}`,
-    `A ${rCenter} ${rCenter} 0 0 1 ${cX} ${cY + rCenter}`,
-    `L ${xStart} ${cY + rCenter}`,
-  ].join(" ");
-
-  return { fill, center };
+  const xStart = 0;
+  return {
+    fill: (rInner, rOuter) => [
+      `M ${cX + rOuter} 0`,
+      `L ${cX + rOuter} ${cY}`,
+      `A ${rOuter} ${rOuter} 0 0 1 ${cX} ${cY + rOuter}`,
+      `L ${xStart} ${cY + rOuter}`,
+      `L ${xStart} ${cY + rInner}`,
+      `L ${cX} ${cY + rInner}`,
+      rInner > 0 ? `A ${rInner} ${rInner} 0 0 0 ${cX + rInner} ${cY}` : `L ${cX} ${cY}`,
+      `L ${cX + rInner} 0`,
+      `Z`,
+    ].join(" "),
+    line: (r) => [
+      `M ${cX + r} 0`,
+      `L ${cX + r} ${cY}`,
+      r > 0 ? `A ${r} ${r} 0 0 1 ${cX} ${cY + r}` : "",
+      `L ${xStart} ${cY + r}`,
+    ].join(" "),
+  };
 }
 
-function topLeft(
-  vLen: number, hLen: number, maxR: number,
-  rInner: number, rOuter: number, rCenter: number,
-) {
+function topLeft(vLen: number, hLen: number, maxR: number): LPaths {
   const cX = maxR;
   const cY = maxR;
   const xEnd = maxR + hLen;
-
-  const fill = [
-    `M ${cX - rOuter} ${vLen}`,
-    `L ${cX - rOuter} ${cY}`,
-    `A ${rOuter} ${rOuter} 0 0 1 ${cX} ${cY - rOuter}`,
-    `L ${xEnd} ${cY - rOuter}`,
-    `L ${xEnd} ${cY - rInner}`,
-    `L ${cX} ${cY - rInner}`,
-    rInner > 0
-      ? `A ${rInner} ${rInner} 0 0 0 ${cX - rInner} ${cY}`
-      : `L ${cX} ${cY}`,
-    `L ${cX - rInner} ${vLen}`,
-    `Z`,
-  ].join(" ");
-
-  const center = [
-    `M ${xEnd} ${cY - rCenter}`,
-    `L ${cX} ${cY - rCenter}`,
-    `A ${rCenter} ${rCenter} 0 0 0 ${cX - rCenter} ${cY}`,
-    `L ${cX - rCenter} ${vLen}`,
-  ].join(" ");
-
-  return { fill, center };
+  return {
+    fill: (rInner, rOuter) => [
+      `M ${cX - rOuter} ${vLen}`,
+      `L ${cX - rOuter} ${cY}`,
+      `A ${rOuter} ${rOuter} 0 0 1 ${cX} ${cY - rOuter}`,
+      `L ${xEnd} ${cY - rOuter}`,
+      `L ${xEnd} ${cY - rInner}`,
+      `L ${cX} ${cY - rInner}`,
+      rInner > 0 ? `A ${rInner} ${rInner} 0 0 0 ${cX - rInner} ${cY}` : `L ${cX} ${cY}`,
+      `L ${cX - rInner} ${vLen}`,
+      `Z`,
+    ].join(" "),
+    line: (r) => [
+      `M ${xEnd} ${cY - r}`,
+      `L ${cX} ${cY - r}`,
+      r > 0 ? `A ${r} ${r} 0 0 0 ${cX - r} ${cY}` : "",
+      `L ${cX - r} ${vLen}`,
+    ].join(" "),
+  };
 }
 
-function topRight(
-  vLen: number, hLen: number, maxR: number,
-  rInner: number, rOuter: number, rCenter: number,
-) {
+function topRight(vLen: number, hLen: number, maxR: number): LPaths {
   const cX = hLen;
   const cY = maxR;
   const xStart = 0;
-
-  const fill = [
-    `M ${cX + rOuter} ${vLen}`,
-    `L ${cX + rOuter} ${cY}`,
-    `A ${rOuter} ${rOuter} 0 0 0 ${cX} ${cY - rOuter}`,
-    `L ${xStart} ${cY - rOuter}`,
-    `L ${xStart} ${cY - rInner}`,
-    `L ${cX} ${cY - rInner}`,
-    rInner > 0
-      ? `A ${rInner} ${rInner} 0 0 1 ${cX + rInner} ${cY}`
-      : `L ${cX} ${cY}`,
-    `L ${cX + rInner} ${vLen}`,
-    `Z`,
-  ].join(" ");
-
-  const center = [
-    `M ${xStart} ${cY - rCenter}`,
-    `L ${cX} ${cY - rCenter}`,
-    `A ${rCenter} ${rCenter} 0 0 1 ${cX + rCenter} ${cY}`,
-    `L ${cX + rCenter} ${vLen}`,
-  ].join(" ");
-
-  return { fill, center };
+  return {
+    fill: (rInner, rOuter) => [
+      `M ${cX + rOuter} ${vLen}`,
+      `L ${cX + rOuter} ${cY}`,
+      `A ${rOuter} ${rOuter} 0 0 0 ${cX} ${cY - rOuter}`,
+      `L ${xStart} ${cY - rOuter}`,
+      `L ${xStart} ${cY - rInner}`,
+      `L ${cX} ${cY - rInner}`,
+      rInner > 0 ? `A ${rInner} ${rInner} 0 0 1 ${cX + rInner} ${cY}` : `L ${cX} ${cY}`,
+      `L ${cX + rInner} ${vLen}`,
+      `Z`,
+    ].join(" "),
+    line: (r) => [
+      `M ${xStart} ${cY - r}`,
+      `L ${cX} ${cY - r}`,
+      r > 0 ? `A ${r} ${r} 0 0 1 ${cX + r} ${cY}` : "",
+      `L ${cX + r} ${vLen}`,
+    ].join(" "),
+  };
 }
 
 const PATH_FNS = {
@@ -205,9 +147,10 @@ export default function LShapeBars({
   corner = "bottom-left",
   scale = 1,
   vLen = 520,
-  hLen = 480,
+  hLen,
   baseR = 60,
   reverseColors = true,
+  className = "absolute hidden sm:block",
 }: LShapeBarsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [dims, setDims] = useState({ w: 0, h: 0 });
@@ -226,41 +169,35 @@ export default function LShapeBars({
   }, []);
 
   const count = COLORS.length;
-  const maxR = baseR + count * t;
+  // Keep the whole bend inside vLen: on wide screens bars get thicker,
+  // so the inner radius gives way instead of the bend leaving the box.
+  const innerR = Math.max(0, Math.min(baseR, vLen - count * t - MIN_LEG));
+  const maxR = innerR + count * t;
 
-  const svgW = maxR + hLen;
+  const fillWidth = hLen == null;
+  const legH = fillWidth ? Math.max(0, dims.w - maxR) : hLen;
+  const svgW = maxR + legH;
   const svgH = vLen;
 
-  const buildPaths = PATH_FNS[corner];
+  const boxStyle = {
+    [corner.includes("bottom") ? "bottom" : "top"]: 0,
+    [corner.includes("left") ? "left" : "right"]: 0,
+    width: fillWidth ? "100%" : svgW,
+    height: svgH,
+    overflow: "visible" as const,
+  };
 
   if (dims.w === 0 || dims.h === 0) {
-    return (
-      <div
-        ref={containerRef}
-        className="absolute hidden sm:block"
-        style={{
-          [corner.includes("bottom") ? "bottom" : "top"]: 0,
-          [corner.includes("left") ? "left" : "right"]: 0,
-          width: svgW,
-          height: svgH,
-          overflow: "visible",
-        }}
-      />
-    );
+    return <div ref={containerRef} className={className} style={boxStyle} />;
   }
 
+  const paths = PATH_FNS[corner](vLen, legH, maxR);
+  const colors = reverseColors ? COLORS.slice().reverse() : COLORS;
+  const size = badgeSize(t);
+  const half = EDGE_STROKE / 2;
+
   return (
-    <div
-      ref={containerRef}
-      className="absolute hidden sm:block"
-      style={{
-        [corner.includes("bottom") ? "bottom" : "top"]: 0,
-        [corner.includes("left") ? "left" : "right"]: 0,
-        width: svgW,
-        height: svgH,
-        overflow: "visible",
-      }}
-    >
+    <div ref={containerRef} className={className} style={boxStyle}>
       <svg
         width="100%"
         height="100%"
@@ -268,32 +205,39 @@ export default function LShapeBars({
         fill="none"
         style={{ overflow: "visible" }}
       >
-        {(reverseColors ? COLORS.slice().reverse() : COLORS).map((c, i) => {
-          const rInner = baseR + i * t;
-          const rOuter = baseR + (i + 1) * t;
-          const rCenter = baseR + i * t + t / 2;
+        {colors.map((c, i) => (
+          <path key={`f${i}`} d={paths.fill(innerR + i * t, innerR + (i + 1) * t)} fill={c.color} opacity={0.9} />
+        ))}
 
-          const { fill, center } = buildPaths(vLen, hLen, maxR, rInner, rOuter, rCenter);
+        {/* Solid edges: one line per seam, the outermost pulled in by half a stroke */}
+        {innerR > 0 && (
+          <path d={paths.line(innerR)} stroke={colors[0].contrast} strokeWidth={EDGE_STROKE} opacity={0.5} />
+        )}
+        {colors.map((c, i) => {
+          const r = innerR + (i + 1) * t;
+          return (
+            <path key={`e${i}`} d={paths.line(i === count - 1 ? r - half : r)}
+              stroke={c.contrast} strokeWidth={EDGE_STROKE} opacity={0.5} />
+          );
+        })}
 
+        {colors.map((c, i) => {
+          const center = paths.line(innerR + i * t + t / 2);
           const ri = COLORS.length - 1 - i;
-          const speed = SPEEDS[ri];
-          const raw = ((offset * speed) % 1);
-          const positions = [0, 0.33, 0.66].map((g) => ((raw + g) % 1));
+          const raw = (offset * SPEEDS[ri]) % 1;
+          const positions = badgePositions(raw, badgeCount(pathLength(center)));
 
           return (
             <g key={i}>
-              <path d={fill} fill={c.color} opacity={0.9} />
-              <path d={fill} fill="none" stroke={c.contrast} strokeWidth={1.5} opacity={0.5} />
               <path d={center} stroke={c.contrast} strokeWidth={1} fill="none" opacity={0.3} strokeDasharray="4 6" />
-
               {positions.map((p, j) => (
                 <BadgeOnPath
                   key={j}
                   d={center}
                   t={p}
-                  label={String(ri * 2 + j + 1).padStart(2, "0")}
+                  label={badgeLabel(ri * 2 + 1, j)}
                   contrast={c.contrast}
-                  size={CIRCLE_SIZE}
+                  size={size}
                 />
               ))}
             </g>
