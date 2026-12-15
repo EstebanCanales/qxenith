@@ -1,6 +1,5 @@
 "use client";
 
-import { CascadeVerticalBars } from "./color-bars";
 import { COLORS } from "./color-bars/types";
 
 const SERVICES = [
@@ -45,8 +44,6 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
         boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
       }}
     >
-        <CascadeVerticalBars scale={1} />
-
         {/* Intense top shadow — delimits the cut from above */}
         {connected && (
           <div
@@ -87,7 +84,7 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
         />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
+        <div className="relative z-10 flex flex-col h-full" style={{ padding: "clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px)) clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
           {/* Section header */}
           <div style={{ marginBottom: "clamp(16px, 3vw, 64px)" }}>
             <span className="text-white/30 font-mono text-[10px] sm:text-xs lg:text-sm tracking-widest uppercase">

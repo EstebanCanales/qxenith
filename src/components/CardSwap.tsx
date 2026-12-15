@@ -110,9 +110,10 @@ const CardSwap: React.FC<CardSwapProps> = ({
     () => Children.toArray(children) as ReactElement<CardProps>[],
     [children],
   );
+  const cardCount = childArr.length;
   const refs = useMemo<CardRef[]>(
-    () => childArr.map(() => React.createRef<HTMLDivElement>()),
-    [childArr.length],
+    () => Array.from({ length: cardCount }, () => React.createRef<HTMLDivElement>()),
+    [cardCount],
   );
 
   const order = useRef<number[]>(

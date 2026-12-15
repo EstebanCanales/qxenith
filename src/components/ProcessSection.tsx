@@ -1,6 +1,5 @@
 "use client";
 
-import { LShapeBars } from "./color-bars";
 import { COLORS } from "./color-bars/types";
 
 const STEPS = [
@@ -67,27 +66,6 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
         boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
       }}
     >
-        <div className="absolute top-0 left-0 w-full hidden sm:block" style={{ height: 250 }}>
-          <LShapeBars
-            corner="bottom-left"
-            scale={1}
-            vLen={250}
-            baseR={80}
-            reverseColors={false}
-            className="absolute"
-          />
-        </div>
-        <div className="absolute top-0 left-0 w-full sm:hidden" style={{ height: 150 }}>
-          <LShapeBars
-            corner="bottom-left"
-            scale={0.7}
-            vLen={150}
-            baseR={50}
-            reverseColors={false}
-            className="absolute"
-          />
-        </div>
-
         {/* Dot grid */}
         <div
           className="absolute inset-0"

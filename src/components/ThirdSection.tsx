@@ -1,6 +1,5 @@
 "use client";
 
-import { ZShapeBars } from "./color-bars";
 import { COLORS } from "./color-bars/types";
 
 const STATS = [
@@ -21,15 +20,6 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
         boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
       }}
     >
-        <ZShapeBars
-          className="absolute hidden sm:block"
-          scale={1}
-          vLen1={50}
-          vLen2={700}
-          baseR={59}
-          reverseColors={false}
-        />
-
         {/* Dot grid */}
         <div
           className="absolute inset-0"
@@ -41,7 +31,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
         />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col items-start sm:items-end justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
+        <div className="relative z-10 flex flex-col items-start sm:items-end justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
           {/* Title above */}
           <div className="text-left sm:text-right" style={{ marginBottom: "clamp(16px, 2.5vw, 40px)" }}>
             <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase">

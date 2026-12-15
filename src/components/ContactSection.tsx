@@ -34,7 +34,6 @@ export default function ContactSection() {
           rotation={-30}
           width="70%"
           height="60%"
-          hiddenOnMobile={true}
           reverseColors={false}
         />
 
