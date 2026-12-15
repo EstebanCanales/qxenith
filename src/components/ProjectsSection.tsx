@@ -2,6 +2,7 @@
 
 import { VerticalBars } from "./color-bars";
 import { COLORS } from "./color-bars/types";
+import ArrowIcon from "./icons/ArrowIcon";
 
 const PROJECTS = [
   {
@@ -164,18 +165,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                     {p.year}
                   </span>
                   {/* Arrow */}
-                  <svg
-                    viewBox="0 0 14 15"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-3 h-3 sm:w-4 sm:h-4 opacity-0 group-hover:opacity-100 transition-all duration-200 -translate-x-2 group-hover:translate-x-0"
-                    style={{ color: COLORS[p.colorIdx].color }}
-                  >
-                    <path
-                      d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
-                      fill="currentColor"
-                    />
-                  </svg>
+                  <ArrowIcon className="w-3 h-3 sm:w-4 sm:h-4 opacity-0 group-hover:opacity-100 transition-all duration-200 -translate-x-2 group-hover:translate-x-0" style={{ color: COLORS[p.colorIdx].color }} />
                 </div>
               </div>
             ))}
