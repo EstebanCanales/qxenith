@@ -3,6 +3,8 @@
 import { DiagonalBars } from "./color-bars";
 import { COLORS } from "./color-bars/types";
 import ArrowIcon from "./icons/ArrowIcon";
+import { Eyebrow } from "./ui/SectionHeader";
+import GridBackdrop from "./ui/GridBackdrop";
 
 const LINKS = [
   { label: "Instagram", href: "#", colorIdx: 1 },
@@ -37,55 +39,35 @@ export default function ContactSection() {
           reverseColors={false}
         />
 
-        {/* Dot grid */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-
-        {/* Corner accents */}
-        <div
-          className="absolute top-3 left-3 w-8 h-8 sm:top-4 sm:left-4 sm:w-10 sm:h-10 lg:top-6 lg:left-6 lg:w-16 lg:h-16"
-          style={{
-            borderLeft: "1px solid rgba(252,196,25,0.2)",
-            borderTop: "1px solid rgba(252,196,25,0.2)",
-            borderRadius: "8px 0 0 0",
-          }}
-        />
-        <div
-          className="absolute bottom-3 right-3 w-8 h-8 sm:bottom-4 sm:right-4 sm:w-10 sm:h-10 lg:bottom-6 lg:right-6 lg:w-16 lg:h-16"
-          style={{
-            borderRight: "1px solid rgba(252,196,25,0.2)",
-            borderBottom: "1px solid rgba(252,196,25,0.2)",
-            borderRadius: "0 0 8px 0",
-          }}
-        />
+        <GridBackdrop at="50% 45%" />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col items-center text-center max-w-3xl" style={{ padding: "0 clamp(16px, 3vw, 64px)" }}>
-          <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase mb-4">
-            Get in touch
-          </span>
+          <Eyebrow color={COLORS[3].color}>Get in touch</Eyebrow>
 
           <h2
-            className="font-extrabold tracking-tight text-ink"
-            style={{ fontSize: "clamp(32px, 7vw, 90px)" }}
+            className="mt-5 font-semibold text-ink leading-[0.92] tracking-[-0.05em]"
+            style={{ fontSize: "clamp(40px, 8vw, 112px)" }}
           >
             Let&apos;s build
             <br />
-            <span style={{ color: COLORS[0].color }}>something</span>
+            <span className="relative inline-block">
+              <span className="relative z-10">something</span>
+              {/* Highlighter stroke behind the word */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-[-0.06em] bottom-[0.08em] h-[0.32em] rounded-sm"
+                style={{ backgroundColor: `${COLORS[0].color}66` }}
+              />
+            </span>
             <br />
             together
           </h2>
 
           <span
-            className="text-ink/50 mt-3 sm:mt-4"
+            className="text-ink/45 mt-4"
             style={{
-              fontSize: "clamp(16px, 3vw, 32px)",
+              fontSize: "clamp(16px, 2.5vw, 28px)",
               fontFamily: "var(--font-nanum-brush-script)",
             }}
           >
@@ -95,23 +77,24 @@ export default function ContactSection() {
           {/* CTA */}
           <a
             href="mailto:hello@qxenith.com"
-            className="group mt-8 sm:mt-10 lg:mt-14 inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm sm:text-base transition-all duration-300 hover:scale-105"
-            style={{
-              backgroundColor: COLORS[0].color,
-              color: "var(--surface)",
-            }}
+            className="group mt-8 sm:mt-12 inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm sm:text-base font-medium text-surface shadow-[0_10px_30px_-10px_rgba(10,10,10,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(10,10,10,0.5)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             hello@qxenith.com
-            <ArrowIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            <span
+              className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition-transform duration-300 group-hover:rotate-45"
+              style={{ backgroundColor: COLORS[0].color }}
+            >
+              <ArrowIcon className="h-3 w-3" />
+            </span>
           </a>
 
           {/* Social links */}
-          <div className="flex gap-6 sm:gap-8 mt-10 sm:mt-14">
+          <div className="flex flex-wrap justify-center gap-2 mt-8 sm:mt-12">
             {LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-ink/50 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-ink/70"
+                className="rounded-full border border-ink/10 bg-surface px-4 py-1.5 text-xs sm:text-sm font-mono text-ink/60 transition-colors duration-200 hover:border-ink/25 hover:text-ink"
               >
                 {link.label}
               </a>

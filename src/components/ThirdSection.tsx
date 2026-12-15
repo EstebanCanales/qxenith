@@ -1,6 +1,8 @@
 "use client";
 
 import { COLORS } from "./color-bars/types";
+import SectionHeader from "./ui/SectionHeader";
+import GridBackdrop from "./ui/GridBackdrop";
 
 const STATS = [
   { value: "50+", label: "Projects", labelKr: "프로젝트", colorIdx: 0 },
@@ -20,54 +22,35 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
         boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
       }}
     >
-        {/* Dot grid */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
+        <GridBackdrop at="85% 85%" />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col items-start sm:items-end justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
-          {/* Title above */}
-          <div className="text-left sm:text-right" style={{ marginBottom: "clamp(16px, 2.5vw, 40px)" }}>
-            <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase">
-              Our track record
-            </span>
-            <h2
-              className="font-extrabold tracking-tight text-ink mt-2"
-              style={{ fontSize: "clamp(28px, 5vw, 64px)" }}
-            >
-              By the numbers
-            </h2>
-            <span
-              className="text-ink/55 block mt-1"
-              style={{
-                fontSize: "clamp(14px, 2.5vw, 28px)",
-                fontFamily: "var(--font-nanum-brush-script)",
-              }}
-            >
-              숫자로 보는 우리
-            </span>
-          </div>
+          <SectionHeader
+            eyebrow="Our track record"
+            title="By the numbers"
+            kr="숫자로 보는 우리"
+            color={COLORS[1].color}
+            align="left-right"
+            style={{ marginBottom: "clamp(20px, 3vw, 48px)" }}
+          />
 
-          {/* Stats row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 max-w-3xl" style={{ gap: "clamp(12px, 2vw, 40px)" }}>
+          {/* Stats row: ink numbers, each with its colour as a thin rule */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 w-full max-w-3xl" style={{ gap: "clamp(16px, 2vw, 32px)" }}>
             {STATS.map((s) => (
               <div key={s.label} className="flex flex-col items-start sm:items-end text-left sm:text-right">
                 <span
-                  className="font-extrabold tracking-tight"
-                  style={{
-                    fontSize: "clamp(32px, 5vw, 64px)",
-                    color: COLORS[s.colorIdx].color,
-                  }}
+                  aria-hidden="true"
+                  className="mb-3 h-[3px] w-8 rounded-full"
+                  style={{ backgroundColor: COLORS[s.colorIdx].color }}
+                />
+                <span
+                  className="font-semibold text-ink tracking-[-0.05em] leading-none tabular-nums"
+                  style={{ fontSize: "clamp(36px, 5.5vw, 72px)" }}
                 >
                   {s.value}
                 </span>
-                <span className="text-ink/60 font-bold text-sm sm:text-base mt-1">
+                <span className="text-ink/60 font-medium text-sm sm:text-base mt-2">
                   {s.label}
                 </span>
                 <span
@@ -81,7 +64,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
           </div>
 
           {/* Description */}
-          <p className="text-ink/55 text-sm sm:text-base leading-relaxed mt-6 sm:mt-8 max-w-lg text-left sm:text-right">
+          <p className="text-ink/55 text-sm sm:text-base leading-relaxed mt-8 sm:mt-10 max-w-lg text-left sm:text-right [text-wrap:pretty]">
             We craft digital experiences that merge cutting-edge technology
             with purposeful design. Every pixel, every interaction, every line
             of code is intentional.

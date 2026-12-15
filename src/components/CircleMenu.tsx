@@ -477,7 +477,7 @@ export default function CircleMenu() {
                   style={{ width: "clamp(28px, 4vw, 44px)", height: "auto" }}
                 />
                 <span
-                  className="font-extrabold tracking-tight text-ink"
+                  className="font-bold tracking-[-0.05em] text-ink"
                   style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
                 >
                   QXENITH

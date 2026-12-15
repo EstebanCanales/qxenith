@@ -283,7 +283,7 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-extrabold tracking-tight text-ink"
+                        className="font-bold tracking-[-0.065em] leading-[0.9] text-ink"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
@@ -317,7 +317,7 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-extrabold tracking-tight text-ink"
+                        className="font-bold tracking-[-0.065em] leading-[0.9] text-ink"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH

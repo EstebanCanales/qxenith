@@ -6,6 +6,7 @@ import { COLORS, SPEEDS } from "./color-bars/types";
 import { Bands, Band } from "./color-bars/Bands";
 import { useInView, useMarquee } from "./color-bars/useMarquee";
 import { useBarThickness } from "./color-bars/useBarThickness";
+import { Eyebrow } from "./ui/SectionHeader";
 
 /* ── Grid Motion items ── */
 const WORK_ITEMS = [
@@ -446,19 +447,19 @@ export default function ThreadsSection() {
               transition: "opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s",
             }}
           >
-            <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase mb-3 block">
+            <Eyebrow color={COLORS[0].color} className="mb-4">
               The flow
-            </span>
+            </Eyebrow>
             <h2
-              className="font-extrabold tracking-tight text-ink"
+              className="font-semibold tracking-[-0.045em] leading-[0.95] text-ink"
               style={{ fontSize: "clamp(32px, 5vw, 72px)" }}
             >
               Everything<br />connects
             </h2>
             <span
-              className="text-ink/55 block mt-2"
+              className="text-ink/45 block mt-2"
               style={{
-                fontSize: "clamp(14px, 2.5vw, 28px)",
+                fontSize: "clamp(14px, 2vw, 24px)",
                 fontFamily: "var(--font-nanum-brush-script)",
               }}
             >

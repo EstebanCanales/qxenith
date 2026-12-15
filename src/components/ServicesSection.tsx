@@ -1,6 +1,9 @@
 "use client";
 
 import { COLORS } from "./color-bars/types";
+import ArrowIcon from "./icons/ArrowIcon";
+import SectionHeader from "./ui/SectionHeader";
+import GridBackdrop from "./ui/GridBackdrop";
 
 const SERVICES = [
   {
@@ -55,101 +58,62 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
           />
         )}
 
-        {/* Corner accents */}
-        <div
-          className="absolute top-3 left-3 w-8 h-8 sm:top-4 sm:left-4 sm:w-10 sm:h-10 lg:top-6 lg:left-6 lg:w-16 lg:h-16"
-          style={{
-            borderLeft: "1px solid rgba(6,214,160,0.2)",
-            borderTop: "1px solid rgba(6,214,160,0.2)",
-            borderRadius: "8px 0 0 0",
-          }}
-        />
-        <div
-          className="absolute bottom-3 right-3 w-8 h-8 sm:bottom-4 sm:right-4 sm:w-10 sm:h-10 lg:bottom-6 lg:right-6 lg:w-16 lg:h-16"
-          style={{
-            borderRight: "1px solid rgba(6,214,160,0.2)",
-            borderBottom: "1px solid rgba(6,214,160,0.2)",
-            borderRadius: "0 0 8px 0",
-          }}
-        />
-
-        {/* Dot grid */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
+        <GridBackdrop at="15% 20%" />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col h-full" style={{ padding: "clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px)) clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
-          {/* Section header */}
-          <div style={{ marginBottom: "clamp(16px, 3vw, 64px)" }}>
-            <span className="text-ink/50 font-mono text-[10px] sm:text-xs lg:text-sm tracking-widest uppercase">
-              What we do
-            </span>
-            <h2
-              className="font-extrabold tracking-tight text-ink mt-1 sm:mt-2"
-              style={{ fontSize: "clamp(24px, 5vw, 64px)" }}
-            >
-              Services
-            </h2>
-            <span
-              className="text-ink/55 block mt-0.5 sm:mt-1"
-              style={{
-                fontSize: "clamp(12px, 2.5vw, 28px)",
-                fontFamily: "var(--font-nanum-brush-script)",
-              }}
-            >
-              우리가 하는 일
-            </span>
-          </div>
+          <SectionHeader
+            eyebrow="What we do"
+            title="Services"
+            kr="우리가 하는 일"
+            color={COLORS[0].color}
+            style={{ marginBottom: "clamp(16px, 3vw, 56px)" }}
+          />
 
           {/* Services grid */}
-          <div className="grid grid-cols-2 flex-1 max-w-4xl" style={{ gap: "clamp(6px, 1vw, 20px)" }}>
-            {SERVICES.map((s) => (
-              <div
-                key={s.num}
-                className="group relative rounded-lg sm:rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:scale-[1.02]"
-                style={{
-                  padding: "clamp(10px, 2vw, 32px)",
-                  backgroundColor: "rgba(10,10,10,0.02)",
-                  border: "1px solid rgba(10,10,10,0.06)",
-                }}
-              >
-                {/* Accent line */}
+          <div className="grid grid-cols-2 flex-1 max-w-4xl" style={{ gap: "clamp(8px, 1vw, 16px)" }}>
+            {SERVICES.map((s) => {
+              const c = COLORS[s.colorIdx];
+              return (
                 <div
-                  className="absolute top-0 left-0 w-full h-[2px] transition-all duration-300 group-hover:h-[3px]"
-                  style={{
-                    backgroundColor: COLORS[s.colorIdx].color,
-                    opacity: 0.6,
-                  }}
-                />
+                  key={s.num}
+                  className="group relative overflow-hidden flex flex-col justify-between rounded-xl sm:rounded-2xl border border-ink/[0.08] bg-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-[0_18px_40px_-20px_rgba(10,10,10,0.25)]"
+                  style={{ padding: "clamp(12px, 2vw, 28px)" }}
+                >
+                  {/* Soft colour glow that appears on hover */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-12 -top-12 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
+                    style={{ backgroundColor: `${c.color}40` }}
+                  />
 
-                <div>
-                  <span
-                    className="font-mono text-[10px] sm:text-xs lg:text-sm font-bold"
-                    style={{ color: COLORS[s.colorIdx].contrast }}
-                  >
-                    {s.num}
-                  </span>
-                  <h3 className="text-ink font-bold text-sm sm:text-lg lg:text-xl mt-1 sm:mt-2">
-                    {s.title}
-                  </h3>
-                  <span
-                    className="text-ink/50 text-[10px] sm:text-xs lg:text-sm block mt-0.5"
-                    style={{ fontFamily: "var(--font-nanum-brush-script)" }}
-                  >
-                    {s.titleKr}
-                  </span>
+                  <div className="relative flex items-start justify-between">
+                    <span
+                      className="inline-flex items-center rounded-full px-2 py-0.5 font-mono text-[10px] sm:text-xs font-semibold"
+                      style={{ color: c.contrast, backgroundColor: `${c.color}1F` }}
+                    >
+                      {s.num}
+                    </span>
+                    <ArrowIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-ink/25 transition-all duration-300 group-hover:text-ink group-hover:rotate-45" />
+                  </div>
+
+                  <div className="relative">
+                    <h3 className="text-ink font-semibold tracking-[-0.02em] text-sm sm:text-lg lg:text-2xl mt-3 sm:mt-6">
+                      {s.title}
+                    </h3>
+                    <span
+                      className="text-ink/45 text-[10px] sm:text-xs lg:text-sm block mt-0.5"
+                      style={{ fontFamily: "var(--font-nanum-brush-script)" }}
+                    >
+                      {s.titleKr}
+                    </span>
+                    <p className="text-ink/55 text-[11px] sm:text-xs lg:text-sm mt-2 sm:mt-3 leading-relaxed max-w-[38ch]">
+                      {s.desc}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-ink/55 text-[11px] sm:text-xs lg:text-sm mt-2 sm:mt-3 leading-relaxed">
-                  {s.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
     </div>
