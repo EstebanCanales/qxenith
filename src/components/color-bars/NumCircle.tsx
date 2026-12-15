@@ -13,7 +13,7 @@ export default function NumCircle({ label, contrast, size }: { label: string; co
       }}
     >
       <span
-        className="font-mono font-semibold leading-none tabular-nums"
+        className="font-mono font-bold leading-none"
         style={{ fontSize: size * 0.4, color: "rgba(255,255,255,0.6)" }}
       >
         {label}

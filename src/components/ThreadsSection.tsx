@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { COLORS, SPEEDS } from "./color-bars/types";
-import { Bands, Band } from "./color-bars/Bands";
-import { useInView, useMarquee } from "./color-bars/useMarquee";
+import { COLORS, SPEEDS, CIRCLE_SIZE } from "./color-bars/types";
+import { useMarquee } from "./color-bars/useMarquee";
 import { useBarThickness } from "./color-bars/useBarThickness";
-import { Eyebrow } from "./ui/SectionHeader";
 
 /* ── Grid Motion items ── */
 const WORK_ITEMS = [
@@ -55,8 +53,7 @@ interface Thread {
 
 function generateThreads(w: number, h: number, t: number): Thread[] {
   const threads: Thread[] = [];
-  // Bend radius: 140px, smaller on short sections so the top bends stay on screen
-  const rc = Math.min(140, Math.round(h * 0.15));
+  const rc = 140;
   const gap = t * 1.2;
   const startX = w * 0.6;
 
@@ -118,9 +115,8 @@ function generateThreads(w: number, h: number, t: number): Thread[] {
   }
 
   // 6 — Top → curve right → right edge (mid)
-  //     Own column left of the group, so it no longer overlaps threads 1 and 2
   {
-    const x = startX - gap;
+    const x = startX + gap * 0.5;
     const bendY = h * 0.5;
     threads.push({
       id: 5, colorIdx: 0, enterDelay: 0.24,
@@ -227,6 +223,53 @@ function generateThreads(w: number, h: number, t: number): Thread[] {
   return threads;
 }
 
+/* ── Badge on path ── */
+function edgeOpacity(t: number): number {
+  const fade = 0.05;
+  if (t < fade) return t / fade;
+  if (t > 1 - fade) return (1 - t) / fade;
+  return 1;
+}
+
+function BadgeOnPath({
+  d, t, label, contrast, size,
+}: {
+  d: string; t: number; label: string; contrast: string; size: number;
+}) {
+  const half = size / 2;
+  return (
+    <foreignObject
+      width={size}
+      height={size}
+      opacity={edgeOpacity(t) * 0.8}
+      style={{
+        offsetPath: `path("${d}")`,
+        offsetDistance: `${t * 100}%`,
+        offsetRotate: "0deg",
+        overflow: "visible",
+      }}
+      x={-half}
+      y={-half}
+    >
+      <div
+        className="flex items-center justify-center"
+        style={{
+          width: size, height: size,
+          backgroundColor: contrast, borderRadius: 4,
+          filter: "brightness(0.85)",
+        }}
+      >
+        <span
+          className="font-mono font-bold leading-none"
+          style={{ fontSize: size * 0.4, color: "rgba(255,255,255,0.6)" }}
+        >
+          {label}
+        </span>
+      </div>
+    </foreignObject>
+  );
+}
+
 /* ── Animated thread ── */
 function AnimatedThread({
   thread, thickness, offset, visible,
@@ -234,16 +277,9 @@ function AnimatedThread({
   thread: Thread; thickness: number; offset: number; visible: boolean;
 }) {
   const c = COLORS[thread.colorIdx];
-  const band: Band = {
-    id: thread.id,
-    color: c.color,
-    contrast: c.contrast,
-    track: thread.d,
-    body: { d: thread.d, width: thickness },
-    halo: true,
-    speed: SPEEDS[thread.colorIdx],
-    labelFirst: thread.id * 2 + 1,
-  };
+  const speed = SPEEDS[thread.colorIdx];
+  const raw = (offset * speed) % 1;
+  const positions = [0, 0.33, 0.66].map((g) => (raw + g) % 1);
 
   return (
     <g
@@ -252,7 +288,19 @@ function AnimatedThread({
         transition: `opacity 0.8s ease ${thread.enterDelay}s`,
       }}
     >
-      <Bands bands={[band]} thickness={thickness} offset={offset} />
+      <path d={thread.d} fill="none" stroke={c.contrast} strokeWidth={thickness + 1.5} opacity={0.5} strokeLinecap="butt" strokeLinejoin="round" />
+      <path d={thread.d} fill="none" stroke={c.color} strokeWidth={thickness} opacity={0.9} strokeLinecap="butt" strokeLinejoin="round" />
+      <path d={thread.d} fill="none" stroke={c.contrast} strokeWidth={1} opacity={0.3} strokeDasharray="4 6" strokeLinecap="butt" />
+      {positions.map((p, j) => (
+        <BadgeOnPath
+          key={j}
+          d={thread.d}
+          t={p}
+          label={String(thread.id * 3 + j + 1).padStart(2, "0")}
+          contrast={c.contrast}
+          size={CIRCLE_SIZE}
+        />
+      ))}
     </g>
   );
 }
@@ -264,28 +312,20 @@ export default function ThreadsSection() {
   const [visible, setVisible] = useState(false);
   const [threads, setThreads] = useState<Thread[]>([]);
   const thickness = useBarThickness();
-  const inView = useInView(containerRef);
-  const offset = useMarquee(inView);
+  const offset = useMarquee();
 
   // Generate threads
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const update = () => setThreads(generateThreads(el.clientWidth, el.clientHeight, thickness));
-    update();
-    // Rebuild when the section changes size (height alone too), not only when thickness does
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
+    setThreads(generateThreads(el.clientWidth, el.clientHeight, thickness));
   }, [thickness]);
 
   // Auto marquee animation
   useEffect(() => {
     const speeds = [60, -45, 55, -35]; // px per second, alternating direction
-    const rows = [...rowRefs.current];
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    rows.forEach((row, i) => {
+    rowRefs.current.forEach((row, i) => {
       if (!row) return;
       const speed = speeds[i % speeds.length];
       const distance = Math.abs(speed) * 20; // total travel distance
@@ -304,7 +344,7 @@ export default function ThreadsSection() {
     });
 
     return () => {
-      rows.forEach((row) => {
+      rowRefs.current.forEach((row) => {
         if (row) gsap.killTweensOf(row);
       });
     };
@@ -328,15 +368,15 @@ export default function ThreadsSection() {
     <section
       id="flow"
       className="min-h-screen flex flex-col justify-center px-1.5 py-1.5"
-      style={{ backgroundColor: "var(--page)" }}
+      style={{ backgroundColor: "#030301" }}
     >
       <div
         ref={containerRef}
         className="w-full h-screen rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative flex flex-col"
         style={{
-          backgroundColor: "var(--surface)",
-          border: "1px solid rgba(255,255,255,0.084)",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.32)",
+          backgroundColor: "#080F0F",
+          border: "1px solid rgba(255,255,255,0.06)",
+          boxShadow: "inset 0 0 80px rgba(0,0,0,0.6)",
         }}
       >
         {/* Dot grid */}
@@ -344,7 +384,7 @@ export default function ThreadsSection() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.042) 1px, transparent 1px)",
+              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -391,8 +431,8 @@ export default function ThreadsSection() {
                       <div
                         className="w-full h-full overflow-hidden rounded-[10px] flex items-center justify-center"
                         style={{
-                          backgroundColor: "rgba(255,255,255,0.042)",
-                          border: "1px solid rgba(255,255,255,0.084)",
+                          backgroundColor: "rgba(255,255,255,0.03)",
+                          border: "1px solid rgba(255,255,255,0.06)",
                         }}
                       >
                         {item.type === "image" ? (
@@ -406,13 +446,13 @@ export default function ThreadsSection() {
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-1 z-[1]">
                             <span
-                              className="font-semibold text-lg sm:text-xl lg:text-2xl"
+                              className="font-extrabold text-lg sm:text-xl lg:text-2xl"
                               style={{ color: accentColor }}
                             >
                               {item.label}
                             </span>
                             <span
-                              className="text-ink/50 text-xs sm:text-sm"
+                              className="text-white/30 text-xs sm:text-sm"
                               style={{
                                 fontFamily: "var(--font-nanum-brush-script)",
                               }}
@@ -431,7 +471,7 @@ export default function ThreadsSection() {
         </div>
 
         {/* Threads — on top of grid */}
-        <svg aria-hidden="true" className="absolute inset-0 w-full h-full z-[4] pointer-events-none" fill="none">
+        <svg className="absolute inset-0 w-full h-full z-[4]" fill="none">
           {threads.map((t) => (
             <AnimatedThread key={t.id} thread={t} thickness={thickness} offset={offset} visible={visible} />
           ))}
@@ -447,30 +487,30 @@ export default function ThreadsSection() {
               transition: "opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s",
             }}
           >
-            <Eyebrow color={COLORS[0].color} className="mb-4">
+            <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase mb-3 block">
               The flow
-            </Eyebrow>
+            </span>
             <h2
-              className="font-semibold tracking-[-0.045em] leading-[0.95] text-ink"
+              className="font-extrabold tracking-tight text-white"
               style={{ fontSize: "clamp(32px, 5vw, 72px)" }}
             >
               Everything<br />connects
             </h2>
             <span
-              className="text-ink/45 block mt-2"
+              className="text-white/40 block mt-2"
               style={{
-                fontSize: "clamp(14px, 2vw, 24px)",
+                fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
               }}
             >
               모든 것이 연결됩니다
             </span>
-            <p className="text-ink/50 text-sm sm:text-base mt-6 leading-relaxed">
-              One team carries a project from strategy to design to code, so
-              nothing gets lost between the steps.
+            <p className="text-white/30 text-sm sm:text-base mt-6 leading-relaxed">
+              Ideas flow like threads through every layer of our work — weaving
+              technology, design, and purpose into one seamless experience.
             </p>
             <p
-              className="text-ink/40 text-sm sm:text-base mt-2"
+              className="text-white/20 text-sm sm:text-base mt-2"
               style={{ fontFamily: "var(--font-nanum-brush-script)" }}
             >
               아이디어는 우리 작업의 모든 층을 관통하며 흐릅니다.

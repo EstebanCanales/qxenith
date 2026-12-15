@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
+import React, { useEffect, useRef, useState, type RefObject } from "react";
 import gsap from "gsap";
 
 const DIAMETER = 105;
@@ -13,24 +13,20 @@ type Props = {
   scrollContainerRef: RefObject<HTMLDivElement | null>;
 };
 
-const FINE = "(pointer: fine)";
-function subscribeFinePointer(cb: () => void) {
-  const m = window.matchMedia(FINE);
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-}
-function hasFinePointer() {
-  return window.matchMedia(FINE).matches;
-}
-
 export default function ScrollCursor({ scrollContainerRef }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const rawPos = useRef({ x: 0, y: 0 });
   const smoothPos = useRef({ x: 0, y: 0 });
   const hasMovedRef = useRef(false);
-  // Only for a mouse or trackpad; touch screens never get the custom cursor
-  const mounted = useSyncExternalStore(subscribeFinePointer, hasFinePointer, () => false);
+  const [mounted, setMounted] = useState(false);
+
+  // Check for fine pointer
+  useEffect(() => {
+    if (window.matchMedia("(pointer: fine)").matches) {
+      setMounted(true);
+    }
+  }, []);
 
   // Cursor tracking + smooth follow + rotation — all in one effect
   useEffect(() => {
@@ -123,20 +119,14 @@ export default function ScrollCursor({ scrollContainerRef }: Props) {
           <path id="scroll-circle" d={arc} fill="none" />
         </defs>
         <text
-          fill="rgba(255,255,255,0.63)"
+          fill="rgba(255,255,255,0.45)"
           fontSize="8.5"
           letterSpacing="4.5"
           fontWeight="600"
           textAnchor="start"
         >
-          {/* Trailing space keeps the seam as wide as the gap between repeats;
-              textLength spreads the letters over exactly one turn. */}
-          <textPath
-            href="#scroll-circle"
-            textLength={2 * Math.PI * R}
-            lengthAdjust="spacing"
-          >
-            {"SCROLL DOWN \u2022 SCROLL DOWN \u2022 "}
+          <textPath href="#scroll-circle">
+            SCROLL DOWN &#x2022; SCROLL DOWN &#x2022;
           </textPath>
         </text>
       </svg>

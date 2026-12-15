@@ -55,8 +55,8 @@ function LogoItem({
       style={{
         width: "clamp(72px, 9vw, 110px)",
         height: "clamp(72px, 9vw, 110px)",
-        backgroundColor: `${c.color}10`,
-        border: `1px solid ${c.color}2E`,
+        backgroundColor: `${c.color}0A`,
+        border: `1px solid ${c.color}18`,
         marginRight: "clamp(10px, 2vw, 20px)",
       }}
     >
@@ -67,8 +67,8 @@ function LogoItem({
         style={{
           width: "clamp(36px, 4.5vw, 56px)",
           height: "clamp(36px, 4.5vw, 56px)",
-          fill: c.color,
-          opacity: 0.85,
+          fill: "white",
+          opacity: 0.45,
         }}
       >
         <path d={icon.path} />
@@ -84,21 +84,21 @@ export default function CompanyMarquee() {
       className="w-full relative overflow-hidden"
       style={{
         padding: "clamp(10px, 2vw, 20px) 0",
-        backgroundColor: "var(--page)",
+        backgroundColor: "#030301",
       }}
     >
       <div
         className="absolute inset-y-0 left-0 z-10 pointer-events-none"
         style={{
           width: "clamp(20px, 5vw, 80px)",
-          background: "linear-gradient(to right, var(--page) 30%, transparent)",
+          background: "linear-gradient(to right, #030301 30%, transparent)",
         }}
       />
       <div
         className="absolute inset-y-0 right-0 z-10 pointer-events-none"
         style={{
           width: "clamp(20px, 5vw, 80px)",
-          background: "linear-gradient(to left, var(--page) 30%, transparent)",
+          background: "linear-gradient(to left, #030301 30%, transparent)",
         }}
       />
 

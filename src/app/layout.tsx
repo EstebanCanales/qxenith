@@ -1,16 +1,10 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { geistSans, geistMono, nanumBrushScript } from "./fonts";
 import "./globals.css";
 import CircleMenu from "@/components/CircleMenu";
-import ScrollReveal from "@/components/ui/ScrollReveal";
 import { Analytics } from "@vercel/analytics/next";
 
 const SITE_URL = "https://qxenith.com";
-
-export const viewport: Viewport = {
-  themeColor: "#050608",
-  colorScheme: "dark",
-};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -19,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | QXENITH",
   },
   description:
-    "A small studio that designs and builds websites, products and brands, from the first sketch to launch. Web development, UI/UX design, brand identity, and motion.",
+    "We craft ideas worth existing — merging technology, design, and purpose into digital experiences that matter. Web development, UI/UX design, brand identity, and motion.",
   keywords: [
     "web development",
     "UI/UX design",
@@ -40,13 +34,13 @@ export const metadata: Metadata = {
     siteName: "QXENITH",
     title: "QXENITH — Digital Studio | Web Development, Design & Branding",
     description:
-      "A small studio that designs and builds websites, products and brands, from the first sketch to launch.",
+      "We craft ideas worth existing — merging technology, design, and purpose into digital experiences that matter.",
   },
   twitter: {
     card: "summary_large_image",
     title: "QXENITH — Digital Studio",
     description:
-      "A small studio that designs and builds websites, products and brands, from the first sketch to launch.",
+      "We craft ideas worth existing — merging technology, design, and purpose into digital experiences that matter.",
   },
   robots: {
     index: true,
@@ -75,7 +69,6 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable}  ${nanumBrushScript.variable} antialiased`}
       >
         <CircleMenu />
-        <ScrollReveal />
         {children}
         <Analytics />
       </body>
