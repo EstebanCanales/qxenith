@@ -48,7 +48,7 @@ export default function ContactSection() {
           <h2
             data-reveal
             style={{ fontSize: "clamp(40px, 8vw, 112px)", ["--d" as string]: "100ms" }}
-            className="mt-5 font-semibold text-ink leading-[0.92] tracking-[-0.05em]"
+            className="mt-6 font-semibold text-gradient leading-[0.95] tracking-[-0.04em] [text-wrap:balance] pb-[0.06em]"
           >
             Let&apos;s build
             <br />
@@ -83,7 +83,7 @@ export default function ContactSection() {
             href="mailto:hello@qxenith.com"
             data-reveal
             style={{ ["--d" as string]: "450ms" }}
-            className="group mt-8 sm:mt-12 inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm sm:text-base font-medium text-surface shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="press group mt-8 sm:mt-12 inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm sm:text-base font-medium text-surface shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             hello@qxenith.com
             <span
@@ -102,7 +102,7 @@ export default function ContactSection() {
                 href={link.href}
                 data-reveal
                 style={{ ["--i" as string]: i, ["--d" as string]: "550ms" }}
-                className="glass-pill rounded-full px-4 py-1.5 text-xs sm:text-sm font-mono text-ink/60 transition-colors duration-200 hover:border-ink/25 hover:text-ink"
+                className="glass-pill press rounded-full px-4 py-2 text-sm text-ink/60 transition-colors duration-300 hover:border-ink/25 hover:text-ink"
               >
                 {link.label}
               </a>

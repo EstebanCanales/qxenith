@@ -171,7 +171,7 @@ export function BadgeOnPath({
       >
         {showLabel && (
           <span
-            className="font-mono font-bold leading-none"
+            className="font-mono font-semibold leading-none tabular-nums"
             style={{ fontSize: size * 0.4, color: contrast, opacity: Math.min(1, labelAlpha + 0.3) }}
           >
             {label}

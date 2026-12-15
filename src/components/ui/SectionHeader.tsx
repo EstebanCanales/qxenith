@@ -13,7 +13,7 @@ export function Eyebrow({
   return (
     <span
       data-reveal
-      className={`inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1 font-mono text-[10px] sm:text-xs font-medium uppercase tracking-[0.14em] text-ink/60 ${className}`}
+      className={`inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1 text-xs font-medium tracking-[-0.01em] text-ink/60 ${className}`}
     >
       <span
         aria-hidden="true"
@@ -56,10 +56,10 @@ export default function SectionHeader({
       <Eyebrow color={color}>{eyebrow}</Eyebrow>
       <h2
         data-reveal="mask"
-        className="mt-3 sm:mt-4 font-semibold text-ink leading-[0.95] tracking-[-0.045em] [text-wrap:balance]"
+        className="mt-4 font-semibold text-ink leading-[1] tracking-[-0.035em] [text-wrap:balance]"
         style={{ fontSize: size, ["--d" as string]: "90ms" }}
       >
-        <span className="reveal-line">{title}</span>
+        <span className="reveal-line text-gradient pb-[0.06em]">{title}</span>
       </h2>
       <span
         data-reveal

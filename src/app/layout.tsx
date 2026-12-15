@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | QXENITH",
   },
   description:
-    "We craft ideas worth existing — merging technology, design, and purpose into digital experiences that matter. Web development, UI/UX design, brand identity, and motion.",
+    "A small studio that designs and builds websites, products and brands, from the first sketch to launch. Web development, UI/UX design, brand identity, and motion.",
   keywords: [
     "web development",
     "UI/UX design",
@@ -40,13 +40,13 @@ export const metadata: Metadata = {
     siteName: "QXENITH",
     title: "QXENITH — Digital Studio | Web Development, Design & Branding",
     description:
-      "We craft ideas worth existing — merging technology, design, and purpose into digital experiences that matter.",
+      "A small studio that designs and builds websites, products and brands, from the first sketch to launch.",
   },
   twitter: {
     card: "summary_large_image",
     title: "QXENITH — Digital Studio",
     description:
-      "We craft ideas worth existing — merging technology, design, and purpose into digital experiences that matter.",
+      "A small studio that designs and builds websites, products and brands, from the first sketch to launch.",
   },
   robots: {
     index: true,

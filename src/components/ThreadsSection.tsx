@@ -406,7 +406,7 @@ export default function ThreadsSection() {
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-1 z-[1]">
                             <span
-                              className="font-extrabold text-lg sm:text-xl lg:text-2xl"
+                              className="font-semibold text-lg sm:text-xl lg:text-2xl"
                               style={{ color: accentColor }}
                             >
                               {item.label}
@@ -466,8 +466,8 @@ export default function ThreadsSection() {
               모든 것이 연결됩니다
             </span>
             <p className="text-ink/50 text-sm sm:text-base mt-6 leading-relaxed">
-              Ideas flow like threads through every layer of our work — weaving
-              technology, design, and purpose into one seamless experience.
+              One team carries a project from strategy to design to code, so
+              nothing gets lost between the steps.
             </p>
             <p
               className="text-ink/40 text-sm sm:text-base mt-2"

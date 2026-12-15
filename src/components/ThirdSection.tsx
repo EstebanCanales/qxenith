@@ -47,7 +47,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
                   style={{ backgroundColor: COLORS[s.colorIdx].color, ["--i" as string]: i + 3 }}
                 />
                 <span
-                  className="font-semibold text-ink tracking-[-0.05em] leading-none tabular-nums"
+                  className="font-semibold text-gradient tracking-[-0.04em] leading-none tabular-nums"
                   style={{ fontSize: "clamp(36px, 5.5vw, 72px)" }}
                 >
                   <CountUp value={s.value} />
@@ -67,9 +67,9 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
 
           {/* Description */}
           <p data-reveal style={{ ["--d" as string]: "500ms" }} className="text-ink/55 text-sm sm:text-base leading-relaxed mt-8 sm:mt-10 max-w-lg text-left sm:text-right [text-wrap:pretty]">
-            We craft digital experiences that merge cutting-edge technology
-            with purposeful design. Every pixel, every interaction, every line
-            of code is intentional.
+            We design and build websites, products and brands, end to end.
+            Every pixel, every interaction and every line of code is there on
+            purpose.
           </p>
           <p
             data-reveal

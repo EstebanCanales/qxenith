@@ -40,11 +40,11 @@ function StepCircle({ num, colorIdx }: { num: string; colorIdx: number }) {
   return (
     <div
       className="shrink-0 rounded-full flex items-center justify-center h-9 w-9 sm:h-11 sm:w-11 glass-pill"
-      style={{ border: `1.5px solid ${c.color}` }}
+      style={{ borderColor: `${c.color}66` }}
     >
       <span
         className="font-mono font-semibold text-[11px] sm:text-xs tabular-nums"
-        style={{ color: c.contrast }}
+        style={{ color: c.color }}
       >
         {num}
       </span>
