@@ -372,8 +372,8 @@ export default function CircleMenu() {
             width: DIAMETER,
             height: DIAMETER,
             borderRadius: DIAMETER / 2,
-            backgroundColor: "#080F0F",
-            border: "1px solid rgba(255,255,255,0.1)",
+            backgroundColor: "var(--surface)",
+            border: "1px solid rgba(10,10,10,0.1)",
             pointerEvents: "auto",
             zIndex: 1,
           }}
@@ -391,7 +391,7 @@ export default function CircleMenu() {
               <path id="menu-circle-path" d={arc} fill="none" />
             </defs>
             <text
-              fill="rgba(255,255,255,0.7)"
+              fill="rgba(10,10,10,0.7)"
               fontSize="10"
               letterSpacing="5"
               fontWeight="700"
@@ -426,21 +426,21 @@ export default function CircleMenu() {
               <span
                 className="block w-6 h-[2px] transition-all duration-300 origin-center"
                 style={{
-                  backgroundColor: open ? "#06D6A0" : "#ffffff",
+                  backgroundColor: open ? "#06D6A0" : "var(--ink)",
                   transform: open ? "translateY(7px) rotate(45deg)" : "none",
                 }}
               />
               <span
                 className="block w-6 h-[2px] transition-all duration-300"
                 style={{
-                  backgroundColor: open ? "#06D6A0" : "#ffffff",
+                  backgroundColor: open ? "#06D6A0" : "var(--ink)",
                   opacity: open ? 0 : 1,
                 }}
               />
               <span
                 className="block w-6 h-[2px] transition-all duration-300 origin-center"
                 style={{
-                  backgroundColor: open ? "#06D6A0" : "#ffffff",
+                  backgroundColor: open ? "#06D6A0" : "var(--ink)",
                   transform: open ? "translateY(-7px) rotate(-45deg)" : "none",
                 }}
               />
@@ -459,7 +459,7 @@ export default function CircleMenu() {
               right: BORDER_INSET + 16,
               bottom: BORDER_INSET + 16,
               padding: "clamp(12px, 2vw, 20px) clamp(16px, 3vw, 32px)",
-              backgroundColor: "#080F0F",
+              backgroundColor: "var(--surface)",
               borderRadius: CORNER_R - 6,
             }}
           >
@@ -477,14 +477,14 @@ export default function CircleMenu() {
                   style={{ width: "clamp(28px, 4vw, 44px)", height: "auto" }}
                 />
                 <span
-                  className="font-extrabold tracking-tight text-white"
+                  className="font-extrabold tracking-tight text-ink"
                   style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
                 >
                   QXENITH
                 </span>
               </div>
               <span
-                className="text-white/25 mt-1"
+                className="text-ink/25 mt-1"
                 style={{
                   fontSize: "clamp(12px, 1.5vw, 16px)",
                   fontFamily: "var(--font-nanum-brush-script)",
@@ -507,7 +507,7 @@ export default function CircleMenu() {
                     e.preventDefault();
                     handleNavigate(item.href);
                   }}
-                  className="group flex items-start gap-3 text-white transition-colors duration-200 hover:text-[#06D6A0]"
+                  className="group flex items-start gap-3 text-ink transition-colors duration-200 hover:text-[#04805F]"
                   style={{ opacity: 0 }}
                 >
                   <span
@@ -521,7 +521,7 @@ export default function CircleMenu() {
                       {item.label}
                     </span>
                     <span
-                      className="text-white/20 text-xs sm:text-base"
+                      className="text-ink/20 text-xs sm:text-base"
                       style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                     >
                       {item.labelKr}
@@ -572,7 +572,7 @@ export default function CircleMenu() {
               ref={strokeRef}
               href="#panel-border-path"
               fill="none"
-              stroke="rgba(255,255,255,0.18)"
+              stroke="rgba(10,10,10,0.18)"
               strokeWidth="1"
               strokeDasharray="0"
               strokeDashoffset="0"
@@ -581,7 +581,7 @@ export default function CircleMenu() {
             {/* Marching text */}
             <text
               ref={textGroupRef}
-              fill="rgba(255,255,255,0.3)"
+              fill="rgba(10,10,10,0.3)"
               fontSize="9"
               letterSpacing="4"
               fontWeight="700"

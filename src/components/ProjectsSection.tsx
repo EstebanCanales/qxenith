@@ -47,9 +47,9 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
       id="projects"
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
-        backgroundColor: "#080F0F",
-        border: connected ? "none" : "1px solid rgba(255,255,255,0.06)",
-        boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
+        backgroundColor: "var(--surface)",
+        border: connected ? "none" : "1px solid rgba(10,10,10,0.06)",
+        boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
       }}
     >
         {/* Dot grid */}
@@ -57,7 +57,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -84,17 +84,17 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
         <div className="relative z-10 flex flex-col justify-center h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
           {/* Section header */}
           <div style={{ marginBottom: "clamp(12px, 2.5vw, 56px)" }}>
-            <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
+            <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
               Selected work
             </span>
             <h2
-              className="font-extrabold tracking-tight text-white mt-2"
+              className="font-extrabold tracking-tight text-ink mt-2"
               style={{ fontSize: "clamp(28px, 5vw, 64px)" }}
             >
               Projects
             </h2>
             <span
-              className="text-white/40 block mt-1"
+              className="text-ink/40 block mt-1"
               style={{
                 fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -114,32 +114,32 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                   padding: "clamp(10px, 1.5vw, 24px) 0",
                   borderBottom:
                     i < PROJECTS.length - 1
-                      ? "1px solid rgba(255,255,255,0.06)"
+                      ? "1px solid rgba(10,10,10,0.06)"
                       : "none",
                 }}
               >
                 <div className="flex items-baseline gap-3 sm:gap-5">
                   <span
                     className="font-mono text-xs font-bold transition-colors duration-200"
-                    style={{ color: "rgba(255,255,255,0.2)" }}
+                    style={{ color: "rgba(10,10,10,0.2)" }}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
                     <span
-                      className="text-white font-bold text-base sm:text-xl lg:text-2xl block transition-colors duration-200 group-hover:transition-colors"
-                      style={{ color: "rgba(255,255,255,0.8)" }}
+                      className="text-ink font-bold text-base sm:text-xl lg:text-2xl block transition-colors duration-200 group-hover:transition-colors"
+                      style={{ color: "rgba(10,10,10,0.8)" }}
                       onMouseEnter={(e) =>
                         (e.currentTarget.style.color = COLORS[p.colorIdx].color)
                       }
                       onMouseLeave={(e) =>
-                        (e.currentTarget.style.color = "rgba(255,255,255,0.8)")
+                        (e.currentTarget.style.color = "rgba(10,10,10,0.8)")
                       }
                     >
                       {p.title}
                     </span>
                     <span
-                      className="text-white/20 text-xs sm:text-sm block"
+                      className="text-ink/20 text-xs sm:text-sm block"
                       style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                     >
                       {p.titleKr}
@@ -148,10 +148,10 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                 </div>
 
                 <div className="flex items-center gap-3 sm:gap-6">
-                  <span className="text-white/30 text-xs sm:text-sm font-mono hidden sm:block">
+                  <span className="text-ink/30 text-xs sm:text-sm font-mono hidden sm:block">
                     {p.category}
                   </span>
-                  <span className="text-white/20 text-xs font-mono">
+                  <span className="text-ink/20 text-xs font-mono">
                     {p.year}
                   </span>
                   {/* Arrow */}
@@ -169,7 +169,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
   return (
     <section
       className="min-h-screen flex flex-col justify-center px-1.5 py-1.5"
-      style={{ backgroundColor: "#030301" }}
+      style={{ backgroundColor: "var(--page)" }}
     >
       {inner}
     </section>

@@ -1,12 +1,13 @@
 "use client";
 
-import { BadgeOnPath, EDGE_STROKE, badgeCount, badgeLabel, badgePositions, badgeSize, pathLength } from "./badge";
+import { BadgeOnPath, badgeCount, badgeLabel, badgePositions, badgeSize, pathLength } from "./badge";
 
 /* ------------------------------------------------------------------ */
 /*  The one renderer behind every coloured bar on the site.           */
 /*  A shape (the tube, the diagonal, a thread) only describes its     */
 /*  bands and seams as paths; this draws them all the same way, in    */
-/*  the same order: fills, seams, dashed centre line, moving badges.  */
+/*  the same order: flat fills, thin white gaps between bands, and    */
+/*  small white badges that travel along each band.                   */
 /* ------------------------------------------------------------------ */
 
 export interface Band {
@@ -19,7 +20,7 @@ export interface Band {
   body?: { d: string; width: number };
   /** Closed paths filled with the band colour (for parts that change width, like a cone). */
   shapes?: string[];
-  /** Outline the band with a slightly wider stroke underneath (single, free-standing bands). */
+  /** Cut a thin white gap around the band, so crossing bands stay separate. */
   halo?: boolean;
   /** Fraction of the track a badge travels per second. */
   speed: number;
@@ -32,13 +33,16 @@ export interface Band {
 
 export interface Seam {
   d: string;
-  color: string;
+  /** Kept for callers; seams are always drawn as white gaps now. */
+  color?: string;
 }
 
 export type BadgeLook = "plain" | "glow";
 
-const FILL_OPACITY = 0.9;
-const SEAM_OPACITY = 0.5;
+/** Width of the white gap between two bands. */
+const GAP = 1.5;
+/** Same white as the sections, so a gap reads as space, not a line. */
+const GAP_COLOR = "var(--surface)";
 
 export function Bands({
   bands, seams = [], thickness, offset, look = "plain", fade = 0.05,
@@ -58,21 +62,21 @@ export function Bands({
       {bands.map((b) => (
         <g key={`f${b.id}`}>
           {b.halo && b.body && (
-            <path d={b.body.d} stroke={b.contrast} strokeWidth={b.body.width + EDGE_STROKE}
-              opacity={SEAM_OPACITY} fill="none" strokeLinejoin="round" />
+            <path d={b.body.d} stroke={GAP_COLOR} strokeWidth={b.body.width + GAP * 2}
+              fill="none" strokeLinejoin="round" />
           )}
           {b.shapes?.map((d, k) => (
-            <path key={k} d={d} fill={b.color} opacity={FILL_OPACITY} />
+            <path key={k} d={d} fill={b.color} />
           ))}
           {b.body && (
             <path d={b.body.d} stroke={b.color} strokeWidth={b.body.width}
-              opacity={FILL_OPACITY} fill="none" strokeLinejoin="round" />
+              fill="none" strokeLinejoin="round" />
           )}
         </g>
       ))}
 
       {seams.map((s, k) => (
-        <path key={`e${k}`} d={s.d} stroke={s.color} strokeWidth={EDGE_STROKE} opacity={SEAM_OPACITY} fill="none" />
+        <path key={`e${k}`} d={s.d} stroke={GAP_COLOR} strokeWidth={GAP} fill="none" />
       ))}
 
       {bands.map((b) => {
@@ -80,7 +84,6 @@ export function Bands({
         const positions = badgePositions(raw, badgeCount(pathLength(b.track), b.maxBadges));
         return (
           <g key={`b${b.id}`}>
-            <path d={b.track} stroke={b.contrast} strokeWidth={1} opacity={0.3} strokeDasharray="4 6" fill="none" />
             {positions.map((p, j) => {
               const edge = Math.min(1, p / fade, (1 - p) / fade);
               return look === "glow" ? (

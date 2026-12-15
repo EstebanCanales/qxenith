@@ -17,15 +17,15 @@ export default function ContactSection() {
       id="contact"
       className="h-screen flex flex-col justify-center px-1.5 py-1.5"
       style={{
-        backgroundColor: "#030301",
+        backgroundColor: "var(--page)",
       }}
     >
       <div
         className="w-full flex-1 rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative flex flex-col justify-center items-center"
         style={{
-          backgroundColor: "#080F0F",
-          border: "1px solid rgba(255,255,255,0.06)",
-          boxShadow: "inset 0 0 80px rgba(0,0,0,0.6)",
+          backgroundColor: "var(--surface)",
+          border: "1px solid rgba(10,10,10,0.06)",
+          boxShadow: "0 1px 3px rgba(10,10,10,0.04)",
         }}
       >
         <DiagonalBars
@@ -42,7 +42,7 @@ export default function ContactSection() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -67,12 +67,12 @@ export default function ContactSection() {
 
         {/* Content */}
         <div className="relative z-10 flex flex-col items-center text-center max-w-3xl" style={{ padding: "0 clamp(16px, 3vw, 64px)" }}>
-          <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase mb-4">
+          <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase mb-4">
             Get in touch
           </span>
 
           <h2
-            className="font-extrabold tracking-tight text-white"
+            className="font-extrabold tracking-tight text-ink"
             style={{ fontSize: "clamp(32px, 7vw, 90px)" }}
           >
             Let&apos;s build
@@ -83,7 +83,7 @@ export default function ContactSection() {
           </h2>
 
           <span
-            className="text-white/30 mt-3 sm:mt-4"
+            className="text-ink/30 mt-3 sm:mt-4"
             style={{
               fontSize: "clamp(16px, 3vw, 32px)",
               fontFamily: "var(--font-nanum-brush-script)",
@@ -98,7 +98,7 @@ export default function ContactSection() {
             className="group mt-8 sm:mt-10 lg:mt-14 inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm sm:text-base transition-all duration-300 hover:scale-105"
             style={{
               backgroundColor: COLORS[0].color,
-              color: "#080F0F",
+              color: "var(--surface)",
             }}
           >
             hello@qxenith.com
@@ -111,7 +111,7 @@ export default function ContactSection() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-white/30 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-white/70"
+                className="text-ink/30 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-ink/70"
               >
                 {link.label}
               </a>
