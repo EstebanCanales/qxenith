@@ -325,15 +325,15 @@ export default function ThreadsSection() {
     <section
       id="flow"
       className="min-h-screen flex flex-col justify-center px-1.5 py-1.5"
-      style={{ backgroundColor: "#030301" }}
+      style={{ backgroundColor: "var(--page)" }}
     >
       <div
         ref={containerRef}
         className="w-full h-screen rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative flex flex-col"
         style={{
-          backgroundColor: "#080F0F",
-          border: "1px solid rgba(255,255,255,0.06)",
-          boxShadow: "inset 0 0 80px rgba(0,0,0,0.6)",
+          backgroundColor: "var(--surface)",
+          border: "1px solid rgba(10,10,10,0.06)",
+          boxShadow: "0 1px 3px rgba(10,10,10,0.04)",
         }}
       >
         {/* Dot grid */}
@@ -341,7 +341,7 @@ export default function ThreadsSection() {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -388,8 +388,8 @@ export default function ThreadsSection() {
                       <div
                         className="w-full h-full overflow-hidden rounded-[10px] flex items-center justify-center"
                         style={{
-                          backgroundColor: "rgba(255,255,255,0.03)",
-                          border: "1px solid rgba(255,255,255,0.06)",
+                          backgroundColor: "rgba(10,10,10,0.03)",
+                          border: "1px solid rgba(10,10,10,0.06)",
                         }}
                       >
                         {item.type === "image" ? (
@@ -409,7 +409,7 @@ export default function ThreadsSection() {
                               {item.label}
                             </span>
                             <span
-                              className="text-white/30 text-xs sm:text-sm"
+                              className="text-ink/30 text-xs sm:text-sm"
                               style={{
                                 fontFamily: "var(--font-nanum-brush-script)",
                               }}
@@ -444,17 +444,17 @@ export default function ThreadsSection() {
               transition: "opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s",
             }}
           >
-            <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase mb-3 block">
+            <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase mb-3 block">
               The flow
             </span>
             <h2
-              className="font-extrabold tracking-tight text-white"
+              className="font-extrabold tracking-tight text-ink"
               style={{ fontSize: "clamp(32px, 5vw, 72px)" }}
             >
               Everything<br />connects
             </h2>
             <span
-              className="text-white/40 block mt-2"
+              className="text-ink/40 block mt-2"
               style={{
                 fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -462,12 +462,12 @@ export default function ThreadsSection() {
             >
               모든 것이 연결됩니다
             </span>
-            <p className="text-white/30 text-sm sm:text-base mt-6 leading-relaxed">
+            <p className="text-ink/30 text-sm sm:text-base mt-6 leading-relaxed">
               Ideas flow like threads through every layer of our work — weaving
               technology, design, and purpose into one seamless experience.
             </p>
             <p
-              className="text-white/20 text-sm sm:text-base mt-2"
+              className="text-ink/20 text-sm sm:text-base mt-2"
               style={{ fontFamily: "var(--font-nanum-brush-script)" }}
             >
               아이디어는 우리 작업의 모든 층을 관통하며 흐릅니다.

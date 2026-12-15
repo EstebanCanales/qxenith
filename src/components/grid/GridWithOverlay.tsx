@@ -239,7 +239,7 @@ export default function GridWithOverlay() {
           style={{
             height: "100vh",
             scrollSnapAlign: undefined,
-            backgroundColor: "#030301",
+            backgroundColor: "var(--page)",
           }}
         >
           <div
@@ -283,13 +283,13 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-extrabold tracking-tight text-white"
+                        className="font-extrabold tracking-tight text-ink"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
                       </span>
                       <span
-                        className={"font-extrabold tracking-tight text-white"}
+                        className={"font-extrabold tracking-tight text-ink"}
                         style={{
                           fontSize: "clamp(16px, 3vw, 60px)",
                           fontFamily: "var(--font-nanum-brush-script)",
@@ -317,13 +317,13 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-extrabold tracking-tight text-white"
+                        className="font-extrabold tracking-tight text-ink"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
                       </span>
                       <span
-                        className={"font-extrabold tracking-tight text-white"}
+                        className={"font-extrabold tracking-tight text-ink"}
                         style={{
                           fontSize: "clamp(16px, 3vw, 60px)",
                           fontFamily: "var(--font-nanum-brush-script)",
@@ -354,12 +354,12 @@ export default function GridWithOverlay() {
 
         {/* ── Connected sections ── */}
         {expanded && (
-          <div className="px-1.5" style={{ backgroundColor: "#030301" }}>
+          <div className="px-1.5" style={{ backgroundColor: "var(--page)" }}>
             <div
               className="w-full rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative"
               style={{
-                backgroundColor: "#080F0F",
-                border: "1px solid rgba(255,255,255,0.06)",
+                backgroundColor: "var(--surface)",
+                border: "1px solid rgba(10,10,10,0.06)",
                 ["--tube" as string]: TUBE_WIDTH,
               }}
             >
@@ -374,12 +374,12 @@ export default function GridWithOverlay() {
               {/* Tube ending — smooth rounded bottom */}
               <div
                 className="w-full relative"
-                style={{ height: "80px", backgroundColor: "#080F0F" }}
+                style={{ height: "80px", backgroundColor: "var(--surface)" }}
               >
                 <div
                   className="absolute inset-x-0 bottom-0 h-full"
                   style={{
-                    background: "linear-gradient(to bottom, #080F0F, #030301)",
+                    background: "linear-gradient(to bottom, var(--surface), var(--page))",
                     borderRadius: "0 0 24px 24px",
                   }}
                 />

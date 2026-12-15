@@ -84,21 +84,21 @@ export default function CompanyMarquee() {
       className="w-full relative overflow-hidden"
       style={{
         padding: "clamp(10px, 2vw, 20px) 0",
-        backgroundColor: "#030301",
+        backgroundColor: "var(--page)",
       }}
     >
       <div
         className="absolute inset-y-0 left-0 z-10 pointer-events-none"
         style={{
           width: "clamp(20px, 5vw, 80px)",
-          background: "linear-gradient(to right, #030301 30%, transparent)",
+          background: "linear-gradient(to right, var(--page) 30%, transparent)",
         }}
       />
       <div
         className="absolute inset-y-0 right-0 z-10 pointer-events-none"
         style={{
           width: "clamp(20px, 5vw, 80px)",
-          background: "linear-gradient(to left, #030301 30%, transparent)",
+          background: "linear-gradient(to left, var(--page) 30%, transparent)",
         }}
       />
 

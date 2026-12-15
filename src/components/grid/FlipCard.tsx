@@ -32,7 +32,7 @@ export default function FlipCard({
   cornerRadius,
   front,
   back,
-  frontBg = "bg-[#080F0F]",
+  frontBg = "bg-surface",
   backBg = "bg-[#06D6A0]",
   durationMs = 500,
   hoverBackDelayMs = 150,
