@@ -281,8 +281,10 @@ export default function ThreadsSection() {
   // Auto marquee animation
   useEffect(() => {
     const speeds = [60, -45, 55, -35]; // px per second, alternating direction
+    const rows = [...rowRefs.current];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    rowRefs.current.forEach((row, i) => {
+    rows.forEach((row, i) => {
       if (!row) return;
       const speed = speeds[i % speeds.length];
       const distance = Math.abs(speed) * 20; // total travel distance
@@ -301,7 +303,7 @@ export default function ThreadsSection() {
     });
 
     return () => {
-      rowRefs.current.forEach((row) => {
+      rows.forEach((row) => {
         if (row) gsap.killTweensOf(row);
       });
     };
@@ -409,7 +411,7 @@ export default function ThreadsSection() {
                               {item.label}
                             </span>
                             <span
-                              className="text-ink/30 text-xs sm:text-sm"
+                              className="text-ink/50 text-xs sm:text-sm"
                               style={{
                                 fontFamily: "var(--font-nanum-brush-script)",
                               }}
@@ -428,7 +430,7 @@ export default function ThreadsSection() {
         </div>
 
         {/* Threads — on top of grid */}
-        <svg className="absolute inset-0 w-full h-full z-[4]" fill="none">
+        <svg aria-hidden="true" className="absolute inset-0 w-full h-full z-[4] pointer-events-none" fill="none">
           {threads.map((t) => (
             <AnimatedThread key={t.id} thread={t} thickness={thickness} offset={offset} visible={visible} />
           ))}
@@ -444,7 +446,7 @@ export default function ThreadsSection() {
               transition: "opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s",
             }}
           >
-            <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase mb-3 block">
+            <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase mb-3 block">
               The flow
             </span>
             <h2
@@ -454,7 +456,7 @@ export default function ThreadsSection() {
               Everything<br />connects
             </h2>
             <span
-              className="text-ink/40 block mt-2"
+              className="text-ink/55 block mt-2"
               style={{
                 fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -462,12 +464,12 @@ export default function ThreadsSection() {
             >
               모든 것이 연결됩니다
             </span>
-            <p className="text-ink/30 text-sm sm:text-base mt-6 leading-relaxed">
+            <p className="text-ink/50 text-sm sm:text-base mt-6 leading-relaxed">
               Ideas flow like threads through every layer of our work — weaving
               technology, design, and purpose into one seamless experience.
             </p>
             <p
-              className="text-ink/20 text-sm sm:text-base mt-2"
+              className="text-ink/40 text-sm sm:text-base mt-2"
               style={{ fontFamily: "var(--font-nanum-brush-script)" }}
             >
               아이디어는 우리 작업의 모든 층을 관통하며 흐릅니다.

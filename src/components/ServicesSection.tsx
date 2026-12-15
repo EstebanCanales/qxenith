@@ -87,7 +87,7 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
         <div className="relative z-10 flex flex-col h-full" style={{ padding: "clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px)) clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
           {/* Section header */}
           <div style={{ marginBottom: "clamp(16px, 3vw, 64px)" }}>
-            <span className="text-ink/30 font-mono text-[10px] sm:text-xs lg:text-sm tracking-widest uppercase">
+            <span className="text-ink/50 font-mono text-[10px] sm:text-xs lg:text-sm tracking-widest uppercase">
               What we do
             </span>
             <h2
@@ -97,7 +97,7 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
               Services
             </h2>
             <span
-              className="text-ink/40 block mt-0.5 sm:mt-1"
+              className="text-ink/55 block mt-0.5 sm:mt-1"
               style={{
                 fontSize: "clamp(12px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -139,13 +139,13 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
                     {s.title}
                   </h3>
                   <span
-                    className="text-ink/30 text-[10px] sm:text-xs lg:text-sm block mt-0.5"
+                    className="text-ink/50 text-[10px] sm:text-xs lg:text-sm block mt-0.5"
                     style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                   >
                     {s.titleKr}
                   </span>
                 </div>
-                <p className="text-ink/40 text-[11px] sm:text-xs lg:text-sm mt-2 sm:mt-3 leading-relaxed">
+                <p className="text-ink/55 text-[11px] sm:text-xs lg:text-sm mt-2 sm:mt-3 leading-relaxed">
                   {s.desc}
                 </p>
               </div>

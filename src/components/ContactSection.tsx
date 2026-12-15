@@ -67,7 +67,7 @@ export default function ContactSection() {
 
         {/* Content */}
         <div className="relative z-10 flex flex-col items-center text-center max-w-3xl" style={{ padding: "0 clamp(16px, 3vw, 64px)" }}>
-          <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase mb-4">
+          <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase mb-4">
             Get in touch
           </span>
 
@@ -83,7 +83,7 @@ export default function ContactSection() {
           </h2>
 
           <span
-            className="text-ink/30 mt-3 sm:mt-4"
+            className="text-ink/50 mt-3 sm:mt-4"
             style={{
               fontSize: "clamp(16px, 3vw, 32px)",
               fontFamily: "var(--font-nanum-brush-script)",
@@ -111,7 +111,7 @@ export default function ContactSection() {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-ink/30 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-ink/70"
+                className="text-ink/50 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-ink/70"
               >
                 {link.label}
               </a>

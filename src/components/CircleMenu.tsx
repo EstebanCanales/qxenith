@@ -484,7 +484,7 @@ export default function CircleMenu() {
                 </span>
               </div>
               <span
-                className="text-ink/25 mt-1"
+                className="text-ink/45 mt-1"
                 style={{
                   fontSize: "clamp(12px, 1.5vw, 16px)",
                   fontFamily: "var(--font-nanum-brush-script)",
@@ -521,7 +521,7 @@ export default function CircleMenu() {
                       {item.label}
                     </span>
                     <span
-                      className="text-ink/20 text-xs sm:text-base"
+                      className="text-ink/40 text-xs sm:text-base"
                       style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                     >
                       {item.labelKr}

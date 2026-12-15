@@ -2,11 +2,6 @@
 
 import { COLORS } from "./color-bars/types";
 import CardSwap, { Card } from "./CardSwap";
-import ArrowIcon from "./icons/ArrowIcon";
-
-const ROTATING_TEXT = "CREATE \u2022 DESIGN \u2022 BUILD \u2022 ";
-const CHARS = ROTATING_TEXT.split("");
-const DEG_PER_CHAR = 360 / CHARS.length;
 
 const FOOTER_LINKS = [
   { label: "Home", href: "#" },
@@ -55,47 +50,6 @@ const SERVICE_CARDS = [
   },
 ];
 
-/* ── Spinning circle decoration ── */
-function SpinningCircle() {
-  return (
-    <button
-      className="group relative cursor-pointer overflow-hidden rounded-full bg-[#06D6A0] hover:bg-surface hover:scale-105 transition-all duration-300 grid place-content-center border-2 border-transparent hover:border-[#06D6A0]"
-      style={{ width: 100, height: 100 }}
-    >
-      <p
-        className="absolute inset-0 m-0 p-0"
-        style={{ animation: "footer-spin 8s linear infinite" }}
-      >
-        {CHARS.map((char, i) => (
-          <span
-            key={i}
-            className="absolute text-[10px] font-bold text-[var(--surface)] group-hover:text-[#06D6A0] transition-colors duration-300"
-            style={{
-              inset: "6px",
-              transform: `rotate(${i * DEG_PER_CHAR}deg)`,
-            }}
-          >
-            {char}
-          </span>
-        ))}
-      </p>
-
-      <div
-        className="relative overflow-hidden rounded-full flex items-center justify-center border-2 border-transparent group-hover:border-[#06D6A0] transition-all duration-300"
-        style={{
-          width: 38,
-          height: 38,
-          backgroundColor: "var(--surface)",
-          color: COLORS[0].color,
-        }}
-      >
-        <ArrowIcon width={12} className="transition-transform duration-300 ease-in-out group-hover:translate-x-[150%] group-hover:-translate-y-[150%]" />
-        <ArrowIcon width={12} className="absolute transition-transform duration-300 ease-in-out delay-100 -translate-x-[150%] translate-y-[150%] group-hover:translate-x-0 group-hover:translate-y-0" />
-      </div>
-    </button>
-  );
-}
-
 export default function Footer() {
   return (
     <footer
@@ -113,7 +67,7 @@ export default function Footer() {
       >
         {/* Logo watermark — top-left */}
         <img
-          src="/logos/logo-white.svg"
+          src="/logos/logo-black.svg"
           alt=""
           aria-hidden="true"
           className="absolute pointer-events-none select-none z-[0]"
@@ -158,7 +112,7 @@ export default function Footer() {
                           {card.title}
                         </span>
                         <span
-                          className="text-ink/20 text-base"
+                          className="text-ink/40 text-base"
                           style={{
                             fontFamily: "var(--font-nanum-brush-script)",
                           }}
@@ -167,7 +121,7 @@ export default function Footer() {
                         </span>
                       </div>
                     </div>
-                    <p className="text-ink/30 text-sm sm:text-base leading-relaxed mt-5">
+                    <p className="text-ink/50 text-sm sm:text-base leading-relaxed mt-5">
                       {card.description}
                     </p>
                     <div
@@ -203,7 +157,7 @@ export default function Footer() {
                 </span>
               </div>
               <span
-                className="text-ink/20"
+                className="text-ink/40"
                 style={{
                   fontSize: "clamp(12px, 1.8vw, 18px)",
                   fontFamily: "var(--font-nanum-brush-script)",
@@ -211,7 +165,7 @@ export default function Footer() {
               >
                 우리는 존재할 가치가 있는 아이디어를 만들어냅니다.
               </span>
-              <p className="text-ink/15 text-xs sm:text-sm mt-2 leading-relaxed max-w-sm">
+              <p className="text-ink/40 text-xs sm:text-sm mt-2 leading-relaxed max-w-sm">
                 We craft ideas worth existing — merging technology, design,
                 and purpose into digital experiences that matter.
               </p>
@@ -220,7 +174,7 @@ export default function Footer() {
             {/* Nav + Social */}
             <div className="flex flex-col sm:flex-row gap-8 sm:gap-16">
               <div className="flex flex-col gap-2">
-                <span className="text-ink/30 font-mono text-[10px] sm:text-xs tracking-widest uppercase mb-2">
+                <span className="text-ink/50 font-mono text-[10px] sm:text-xs tracking-widest uppercase mb-2">
                   Navigation
                 </span>
                 <div className="grid grid-cols-2 gap-x-8 sm:gap-x-12 gap-y-1.5">
@@ -228,7 +182,7 @@ export default function Footer() {
                     <a
                       key={link.label}
                       href={link.href}
-                      className="text-ink/40 text-sm sm:text-base font-medium transition-colors duration-200 hover:text-[#04805F]"
+                      className="text-ink/55 text-sm sm:text-base font-medium transition-colors duration-200 hover:text-[#04805F]"
                     >
                       {link.label}
                     </a>
@@ -237,7 +191,7 @@ export default function Footer() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <span className="text-ink/30 font-mono text-[10px] sm:text-xs tracking-widest uppercase mb-2">
+                <span className="text-ink/50 font-mono text-[10px] sm:text-xs tracking-widest uppercase mb-2">
                   Connect
                 </span>
                 <div className="flex flex-col gap-1.5">
@@ -245,7 +199,7 @@ export default function Footer() {
                     <a
                       key={link.label}
                       href={link.href}
-                      className="text-ink/30 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-ink/70"
+                      className="text-ink/50 text-xs sm:text-sm font-mono transition-colors duration-200 hover:text-ink/70"
                     >
                       {link.label}
                     </a>
@@ -261,7 +215,7 @@ export default function Footer() {
           className="relative z-[2] flex flex-col sm:flex-row items-center justify-between gap-3"
           style={{ padding: "clamp(12px, 1.5vw, 20px) clamp(16px, 3vw, 80px)", borderTop: "1px solid rgba(10,10,10,0.06)" }}
         >
-          <span className="text-[11px] text-ink/15 font-mono">
+          <span className="text-[11px] text-ink/40 font-mono">
             &copy; 2026 QXENITH. All rights reserved.
           </span>
           <div className="flex gap-6">
@@ -269,7 +223,7 @@ export default function Footer() {
               <a
                 key={t}
                 href="#"
-                className="text-[11px] text-ink/15 font-mono transition-colors duration-200 hover:text-ink/40"
+                className="text-[11px] text-ink/40 font-mono transition-colors duration-200 hover:text-ink/55"
               >
                 {t}
               </a>

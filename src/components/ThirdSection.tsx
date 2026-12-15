@@ -34,7 +34,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
         <div className="relative z-10 flex flex-col items-start sm:items-end justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
           {/* Title above */}
           <div className="text-left sm:text-right" style={{ marginBottom: "clamp(16px, 2.5vw, 40px)" }}>
-            <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
+            <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase">
               Our track record
             </span>
             <h2
@@ -44,7 +44,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
               By the numbers
             </h2>
             <span
-              className="text-ink/40 block mt-1"
+              className="text-ink/55 block mt-1"
               style={{
                 fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -71,7 +71,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
                   {s.label}
                 </span>
                 <span
-                  className="text-ink/25 text-xs sm:text-sm"
+                  className="text-ink/45 text-xs sm:text-sm"
                   style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                 >
                   {s.labelKr}
@@ -81,13 +81,13 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
           </div>
 
           {/* Description */}
-          <p className="text-ink/40 text-sm sm:text-base leading-relaxed mt-6 sm:mt-8 max-w-lg text-left sm:text-right">
+          <p className="text-ink/55 text-sm sm:text-base leading-relaxed mt-6 sm:mt-8 max-w-lg text-left sm:text-right">
             We craft digital experiences that merge cutting-edge technology
             with purposeful design. Every pixel, every interaction, every line
             of code is intentional.
           </p>
           <p
-            className="text-ink/25 text-sm sm:text-base mt-2 max-w-lg text-left sm:text-right"
+            className="text-ink/45 text-sm sm:text-base mt-2 max-w-lg text-left sm:text-right"
             style={{ fontFamily: "var(--font-nanum-brush-script)" }}
           >
             최첨단 기술과 의도적인 디자인이 만나는 디지털 경험을 만듭니다.

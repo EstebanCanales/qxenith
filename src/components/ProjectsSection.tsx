@@ -84,7 +84,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
         <div className="relative z-10 flex flex-col justify-center h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
           {/* Section header */}
           <div style={{ marginBottom: "clamp(12px, 2.5vw, 56px)" }}>
-            <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
+            <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase">
               Selected work
             </span>
             <h2
@@ -94,7 +94,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
               Projects
             </h2>
             <span
-              className="text-ink/40 block mt-1"
+              className="text-ink/55 block mt-1"
               style={{
                 fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -139,7 +139,7 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                       {p.title}
                     </span>
                     <span
-                      className="text-ink/20 text-xs sm:text-sm block"
+                      className="text-ink/40 text-xs sm:text-sm block"
                       style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                     >
                       {p.titleKr}
@@ -148,10 +148,10 @@ export default function ProjectsSection({ connected }: { connected?: boolean }) 
                 </div>
 
                 <div className="flex items-center gap-3 sm:gap-6">
-                  <span className="text-ink/30 text-xs sm:text-sm font-mono hidden sm:block">
+                  <span className="text-ink/50 text-xs sm:text-sm font-mono hidden sm:block">
                     {p.category}
                   </span>
-                  <span className="text-ink/20 text-xs font-mono">
+                  <span className="text-ink/40 text-xs font-mono">
                     {p.year}
                   </span>
                   {/* Arrow */}

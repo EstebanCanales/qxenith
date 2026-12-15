@@ -270,7 +270,7 @@ export default function GridWithOverlay() {
                   <SegmentedText row={r} col={c} cols={COLS} rows={ROWS_GRID}>
                     <div className="relative flex flex-col justify-center items-center -mb-14">
                       <img
-                        src="/logos/logo-white.svg"
+                        src="/logos/logo-black.svg"
                         alt=""
                         aria-hidden="true"
                         className="absolute pointer-events-none select-none"
@@ -304,7 +304,7 @@ export default function GridWithOverlay() {
                   <SegmentedText row={r} col={c} cols={COLS} rows={ROWS_GRID}>
                     <div className="relative flex flex-col justify-center items-center -mb-14">
                       <img
-                        src="/logos/logo-white.svg"
+                        src="/logos/logo-black.svg"
                         alt=""
                         aria-hidden="true"
                         className="absolute pointer-events-none select-none"

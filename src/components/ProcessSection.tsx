@@ -90,7 +90,7 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
         <div className="relative z-10 flex flex-col justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
           {/* Header */}
           <div className="shrink-0" style={{ marginBottom: "clamp(16px, 2vw, 32px)" }}>
-            <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
+            <span className="text-ink/50 font-mono text-xs sm:text-sm tracking-widest uppercase">
               How we work
             </span>
             <h2
@@ -100,7 +100,7 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
               Our Process
             </h2>
             <span
-              className="text-ink/40 block mt-1"
+              className="text-ink/55 block mt-1"
               style={{
                 fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -120,12 +120,12 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
                     {s.title}
                   </h3>
                   <span
-                    className="text-ink/25 text-xs sm:text-sm"
+                    className="text-ink/45 text-xs sm:text-sm"
                     style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                   >
                     {s.titleKr}
                   </span>
-                  <p className="text-ink/35 text-xs sm:text-sm mt-1 leading-relaxed">
+                  <p className="text-ink/55 text-xs sm:text-sm mt-1 leading-relaxed">
                     {s.desc}
                   </p>
                 </div>
