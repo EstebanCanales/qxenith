@@ -19,11 +19,11 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
         backgroundColor: "var(--surface)",
-        border: connected ? "none" : "1px solid rgba(10,10,10,0.06)",
-        boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
+        border: connected ? "none" : "1px solid rgba(255,255,255,0.084)",
+        boxShadow: connected ? "none" : "0 1px 3px rgba(0,0,0,0.32)",
       }}
     >
-        <GridBackdrop at="85% 85%" />
+        <GridBackdrop at="85% 85%" glow={[1, 3]} />
 
         {/* Content */}
         <div className="relative z-10 flex flex-col items-start sm:items-end justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
@@ -39,7 +39,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
           {/* Stats row: ink numbers, each with its colour as a thin rule */}
           <div className="grid grid-cols-2 sm:grid-cols-4 w-full max-w-3xl" style={{ gap: "clamp(16px, 2vw, 32px)" }}>
             {STATS.map((s, i) => (
-              <div key={s.label} data-reveal style={{ ["--i" as string]: i + 2 }} className="flex flex-col items-start sm:items-end text-left sm:text-right">
+              <div key={s.label} data-reveal style={{ ["--i" as string]: i + 2 }} className="glass rounded-2xl p-4 sm:p-5 flex flex-col items-start sm:items-end text-left sm:text-right">
                 <span
                   aria-hidden="true"
                   data-reveal="draw"

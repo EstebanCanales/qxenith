@@ -26,8 +26,8 @@ export default function ContactSection() {
         className="w-full flex-1 rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative flex flex-col justify-center items-center"
         style={{
           backgroundColor: "var(--surface)",
-          border: "1px solid rgba(10,10,10,0.06)",
-          boxShadow: "0 1px 3px rgba(10,10,10,0.04)",
+          border: "1px solid rgba(255,255,255,0.084)",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.32)",
         }}
       >
         <DiagonalBars
@@ -39,10 +39,10 @@ export default function ContactSection() {
           reverseColors={false}
         />
 
-        <GridBackdrop at="50% 45%" />
+        <GridBackdrop at="50% 45%" glow={[3, 0]} />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col items-center text-center max-w-3xl" style={{ padding: "0 clamp(16px, 3vw, 64px)" }}>
+        <div className="glass relative z-10 mx-4 flex flex-col items-center text-center max-w-3xl rounded-3xl sm:rounded-[2rem]" style={{ padding: "clamp(28px, 5vw, 64px) clamp(20px, 4vw, 72px)" }}>
           <Eyebrow color={COLORS[3].color}>Get in touch</Eyebrow>
 
           <h2
@@ -83,7 +83,7 @@ export default function ContactSection() {
             href="mailto:hello@qxenith.com"
             data-reveal
             style={{ ["--d" as string]: "450ms" }}
-            className="group mt-8 sm:mt-12 inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm sm:text-base font-medium text-surface shadow-[0_10px_30px_-10px_rgba(10,10,10,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(10,10,10,0.5)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="group mt-8 sm:mt-12 inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-sm sm:text-base font-medium text-surface shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             hello@qxenith.com
             <span
@@ -102,7 +102,7 @@ export default function ContactSection() {
                 href={link.href}
                 data-reveal
                 style={{ ["--i" as string]: i, ["--d" as string]: "550ms" }}
-                className="rounded-full border border-ink/10 bg-surface px-4 py-1.5 text-xs sm:text-sm font-mono text-ink/60 transition-colors duration-200 hover:border-ink/25 hover:text-ink"
+                className="glass-pill rounded-full px-4 py-1.5 text-xs sm:text-sm font-mono text-ink/60 transition-colors duration-200 hover:border-ink/25 hover:text-ink"
               >
                 {link.label}
               </a>

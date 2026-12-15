@@ -123,7 +123,7 @@ export default function ScrollCursor({ scrollContainerRef }: Props) {
           <path id="scroll-circle" d={arc} fill="none" />
         </defs>
         <text
-          fill="rgba(10,10,10,0.45)"
+          fill="rgba(255,255,255,0.63)"
           fontSize="8.5"
           letterSpacing="4.5"
           fontWeight="600"

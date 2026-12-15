@@ -39,7 +39,7 @@ function StepCircle({ num, colorIdx }: { num: string; colorIdx: number }) {
   const c = COLORS[colorIdx];
   return (
     <div
-      className="shrink-0 rounded-full flex items-center justify-center h-9 w-9 sm:h-11 sm:w-11 bg-surface shadow-[0_1px_2px_rgba(10,10,10,0.06)]"
+      className="shrink-0 rounded-full flex items-center justify-center h-9 w-9 sm:h-11 sm:w-11 glass-pill"
       style={{ border: `1.5px solid ${c.color}` }}
     >
       <span
@@ -59,11 +59,11 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
         backgroundColor: "var(--surface)",
-        border: connected ? "none" : "1px solid rgba(10,10,10,0.06)",
-        boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
+        border: connected ? "none" : "1px solid rgba(255,255,255,0.084)",
+        boxShadow: connected ? "none" : "0 1px 3px rgba(0,0,0,0.32)",
       }}
     >
-        <GridBackdrop at="15% 85%" />
+        <GridBackdrop at="15% 85%" glow={[4, 0]} />
 
         {/* Content — positioned bottom-left, opposite to bars */}
         <div className="relative z-10 flex flex-col justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>

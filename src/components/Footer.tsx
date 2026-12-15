@@ -61,17 +61,17 @@ export default function Footer() {
         className="w-full rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative"
         style={{
           backgroundColor: "var(--surface)",
-          border: "1px solid rgba(10,10,10,0.06)",
+          border: "1px solid rgba(255,255,255,0.084)",
           minHeight: "clamp(500px, 60vh, 700px)",
         }}
       >
         {/* Logo watermark — top-left */}
         <img
-          src="/logos/logo-black.svg"
+          src="/logos/logo-white.svg"
           alt=""
           aria-hidden="true"
           className="absolute pointer-events-none select-none z-[0]"
-          style={{ top: "-15%", left: "-8%", width: "clamp(300px, 40vw, 600px)", opacity: 0.025 }}
+          style={{ top: "-15%", left: "-8%", width: "clamp(300px, 40vw, 600px)", opacity: 0.04 }}
         />
 
         {/* CardSwap — bottom-right corner with blur */}
@@ -182,7 +182,7 @@ export default function Footer() {
                     <a
                       key={link.label}
                       href={link.href}
-                      className="text-ink/55 text-sm sm:text-base font-medium transition-colors duration-200 hover:text-[#04805F]"
+                      className="text-ink/55 text-sm sm:text-base font-medium transition-colors duration-200 hover:text-[#06D6A0]"
                     >
                       {link.label}
                     </a>
@@ -213,7 +213,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div
           className="relative z-[2] flex flex-col sm:flex-row items-center justify-between gap-3"
-          style={{ padding: "clamp(12px, 1.5vw, 20px) clamp(16px, 3vw, 80px)", borderTop: "1px solid rgba(10,10,10,0.06)" }}
+          style={{ padding: "clamp(12px, 1.5vw, 20px) clamp(16px, 3vw, 80px)", borderTop: "1px solid rgba(255,255,255,0.084)" }}
         >
           <span className="text-[11px] text-ink/40 font-mono">
             &copy; 2026 QXENITH. All rights reserved.
