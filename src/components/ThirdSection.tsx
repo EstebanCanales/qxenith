@@ -1,9 +1,7 @@
 "use client";
 
+import { ZShapeBars } from "./color-bars";
 import { COLORS } from "./color-bars/types";
-import SectionHeader from "./ui/SectionHeader";
-import GridBackdrop from "./ui/GridBackdrop";
-import CountUp from "./ui/CountUp";
 
 const STATS = [
   { value: "50+", label: "Projects", labelKr: "프로젝트", colorIdx: 0 },
@@ -18,45 +16,72 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
       id="about"
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
-        backgroundColor: "var(--surface)",
-        border: connected ? "none" : "1px solid rgba(255,255,255,0.084)",
-        boxShadow: connected ? "none" : "0 1px 3px rgba(0,0,0,0.32)",
+        backgroundColor: "#080F0F",
+        border: connected ? "none" : "1px solid rgba(255,255,255,0.06)",
+        boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
       }}
     >
-        <GridBackdrop at="85% 85%" glow={[1, 3]} />
+        <ZShapeBars
+          className="absolute hidden sm:block"
+          scale={1}
+          vLen1={50}
+          vLen2={700}
+          baseR={59}
+          reverseColors={false}
+        />
+
+        {/* Dot grid */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+          }}
+        />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col items-start sm:items-end justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px) clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px))" }}>
-          <SectionHeader
-            eyebrow="Our track record"
-            title="By the numbers"
-            kr="숫자로 보는 우리"
-            color={COLORS[1].color}
-            align="left-right"
-            style={{ marginBottom: "clamp(20px, 3vw, 48px)" }}
-          />
+        <div className="relative z-10 flex flex-col items-start sm:items-end justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
+          {/* Title above */}
+          <div className="text-left sm:text-right" style={{ marginBottom: "clamp(16px, 2.5vw, 40px)" }}>
+            <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
+              Our track record
+            </span>
+            <h2
+              className="font-extrabold tracking-tight text-white mt-2"
+              style={{ fontSize: "clamp(28px, 5vw, 64px)" }}
+            >
+              By the numbers
+            </h2>
+            <span
+              className="text-white/40 block mt-1"
+              style={{
+                fontSize: "clamp(14px, 2.5vw, 28px)",
+                fontFamily: "var(--font-nanum-brush-script)",
+              }}
+            >
+              숫자로 보는 우리
+            </span>
+          </div>
 
-          {/* Stats row: ink numbers, each with its colour as a thin rule */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 w-full max-w-3xl" style={{ gap: "clamp(16px, 2vw, 32px)" }}>
-            {STATS.map((s, i) => (
-              <div key={s.label} data-reveal style={{ ["--i" as string]: i + 2 }} className="glass rounded-2xl p-4 sm:p-5 flex flex-col items-start sm:items-end text-left sm:text-right">
+          {/* Stats row */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 max-w-3xl" style={{ gap: "clamp(12px, 2vw, 40px)" }}>
+            {STATS.map((s) => (
+              <div key={s.label} className="flex flex-col items-start sm:items-end text-left sm:text-right">
                 <span
-                  aria-hidden="true"
-                  data-reveal="draw"
-                  className="mb-3 h-[3px] w-8 rounded-full"
-                  style={{ backgroundColor: COLORS[s.colorIdx].color, ["--i" as string]: i + 3 }}
-                />
-                <span
-                  className="font-semibold text-gradient tracking-[-0.04em] leading-none tabular-nums"
-                  style={{ fontSize: "clamp(36px, 5.5vw, 72px)" }}
+                  className="font-extrabold tracking-tight"
+                  style={{
+                    fontSize: "clamp(32px, 5vw, 64px)",
+                    color: COLORS[s.colorIdx].color,
+                  }}
                 >
-                  <CountUp value={s.value} />
+                  {s.value}
                 </span>
-                <span className="text-ink/60 font-medium text-sm sm:text-base mt-2">
+                <span className="text-white/60 font-bold text-sm sm:text-base mt-1">
                   {s.label}
                 </span>
                 <span
-                  className="text-ink/45 text-xs sm:text-sm"
+                  className="text-white/25 text-xs sm:text-sm"
                   style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                 >
                   {s.labelKr}
@@ -66,15 +91,14 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
           </div>
 
           {/* Description */}
-          <p data-reveal style={{ ["--d" as string]: "500ms" }} className="text-ink/55 text-sm sm:text-base leading-relaxed mt-8 sm:mt-10 max-w-lg text-left sm:text-right [text-wrap:pretty]">
-            We design and build websites, products and brands, end to end.
-            Every pixel, every interaction and every line of code is there on
-            purpose.
+          <p className="text-white/40 text-sm sm:text-base leading-relaxed mt-6 sm:mt-8 max-w-lg text-left sm:text-right">
+            We craft digital experiences that merge cutting-edge technology
+            with purposeful design. Every pixel, every interaction, every line
+            of code is intentional.
           </p>
           <p
-            data-reveal
-            style={{ fontFamily: "var(--font-nanum-brush-script)", ["--d" as string]: "600ms" }}
-            className="text-ink/45 text-sm sm:text-base mt-2 max-w-lg text-left sm:text-right"
+            className="text-white/25 text-sm sm:text-base mt-2 max-w-lg text-left sm:text-right"
+            style={{ fontFamily: "var(--font-nanum-brush-script)" }}
           >
             최첨단 기술과 의도적인 디자인이 만나는 디지털 경험을 만듭니다.
           </p>
@@ -87,7 +111,7 @@ export default function ThirdSection({ connected }: { connected?: boolean }) {
   return (
     <section
       className="min-h-screen flex flex-col justify-center px-1.5 py-1.5"
-      style={{ backgroundColor: "var(--page)" }}
+      style={{ backgroundColor: "#030301" }}
     >
       {inner}
     </section>

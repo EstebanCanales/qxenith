@@ -36,7 +36,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       {...rest}
-      className={`absolute top-1/2 left-1/2 glass rounded-xl [transform-style:preserve-3d] [will-change:transform] [backface-visibility:hidden] ${customClass ?? ""} ${rest.className ?? ""}`.trim()}
+      className={`absolute top-1/2 left-1/2 rounded-xl border border-white/10 bg-[#0d1717] [transform-style:preserve-3d] [will-change:transform] [backface-visibility:hidden] ${customClass ?? ""} ${rest.className ?? ""}`.trim()}
     />
   ),
 );
@@ -110,10 +110,9 @@ const CardSwap: React.FC<CardSwapProps> = ({
     () => Children.toArray(children) as ReactElement<CardProps>[],
     [children],
   );
-  const cardCount = childArr.length;
   const refs = useMemo<CardRef[]>(
-    () => Array.from({ length: cardCount }, () => React.createRef<HTMLDivElement>()),
-    [cardCount],
+    () => childArr.map(() => React.createRef<HTMLDivElement>()),
+    [childArr.length],
   );
 
   const order = useRef<number[]>(

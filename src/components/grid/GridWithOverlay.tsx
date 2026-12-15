@@ -12,7 +12,6 @@ import Overlay from "./Overlay";
 import GapTable6x6 from "./GapTable6x6";
 import SegmentedText from "./SegmentedText";
 import ScrollCursor from "../ScrollCursor";
-import ScrollProgress from "../ui/ScrollProgress";
 import ServicesSection from "../ServicesSection";
 import ThirdSection from "../ThirdSection";
 import ProjectsSection from "../ProjectsSection";
@@ -21,7 +20,6 @@ import ContactSection from "../ContactSection";
 import Footer from "../Footer";
 import CompanyMarquee from "../CompanyMarquee";
 import ThreadsSection from "../ThreadsSection";
-import { ColorTube, TUBE_WIDTH } from "../color-bars";
 import { useGridSize } from "./useGridSize";
 type Origin = { r: number; c: number };
 type TrailCell = { key: string; t: number };
@@ -46,32 +44,30 @@ export default function GridWithOverlay() {
   const { cols: COLS, rows: ROWS_GRID, total: TOTAL } = useGridSize();
   const LAST = COLS - 1;
   const [expanded, setExpanded] = useState(false);
+  const [snapReady, setSnapReady] = useState(false);
   const [origin, setOrigin] = useState<Origin>({ r: 0, c: 0 });
 
   const [trail, setTrail] = useState<TrailCell[]>([]);
-  // Time of the last trail update, kept in state so render stays pure
-  const [trailNow, setTrailNow] = useState(0);
 
   const trailMap = useMemo(() => {
+    const now = Date.now();
     const map = new Map<string, number>();
     for (const { key, t } of trail) {
-      const age = Math.max(0, trailNow - t);
+      const age = now - t;
       const raw = Math.max(0, 1 - age / TRAIL_TTL_MS);
       map.set(key, raw * raw);
     }
     return map;
-  }, [trail, trailNow]);
+  }, [trail]);
 
   const [pulses, setPulses] = useState<number[]>(() =>
-    Array.from({ length: TOTAL }, () => 0),
+    Array.from({ length: 36 }, () => 0),
   );
 
-  // Reset pulses when grid size changes (during render, not in an effect)
-  const [pulsesTotal, setPulsesTotal] = useState(TOTAL);
-  if (pulsesTotal !== TOTAL) {
-    setPulsesTotal(TOTAL);
+  // Reset pulses when grid size changes
+  useEffect(() => {
     setPulses(Array.from({ length: TOTAL }, () => 0));
-  }
+  }, [TOTAL]);
 
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
@@ -103,9 +99,16 @@ export default function GridWithOverlay() {
     return () => window.removeEventListener("wheel", handleWheel);
   }, [expanded, ROWS_GRID, COLS]);
 
-  // Lock the page scroll while the grid is expanded
+  // Enable snap scroll after expand animation settles
   useEffect(() => {
-    document.body.style.overflow = expanded ? "hidden" : "";
+    if (expanded) {
+      document.body.style.overflow = "hidden";
+      const timer = setTimeout(() => setSnapReady(true), 100);
+      return () => clearTimeout(timer);
+    } else {
+      document.body.style.overflow = "";
+      setSnapReady(false);
+    }
   }, [expanded]);
 
   useEffect(() => {
@@ -113,7 +116,6 @@ export default function GridWithOverlay() {
 
     const interval = setInterval(() => {
       const now = Date.now();
-      setTrailNow(now);
       setTrail((prev) => prev.filter((x) => now - x.t < TRAIL_TTL_MS));
     }, 60);
 
@@ -164,39 +166,39 @@ export default function GridWithOverlay() {
     return { r6, c6 };
   };
 
-  // No manual useCallback here: the React Compiler memoizes these, and the
-  // old dependency lists missed COLS, so a resized grid kept stale values.
-  const onCellOverlay = (row: number, col: number, numCols: number, cellSize: number) => {
-    const key = `${row}_${col}`;
-    const now = Date.now();
-    setTrailNow(now);
+  const onCellOverlay = useCallback(
+    (row: number, col: number, numCols: number, cellSize: number) => {
+      const key = `${row}_${col}`;
+      const now = Date.now();
 
-    setTrail((prev) => {
-      const filtered = prev.filter((x) => x.key !== key);
-      const next = [...filtered, { key, t: now }];
-      if (next.length > TRAIL_MAX) {
-        return next.slice(next.length - TRAIL_MAX);
-      }
-      return next;
-    });
-
-    if (!expanded) {
-      const card = mapToCard(row, col, cellSize);
-      if (!card) {
-        setHoveredCard(null);
-        return;
-      }
-      const id6 = card.r6 * COLS + card.c6;
-
-      setHoveredCard(id6);
-
-      setPulses((prev) => {
-        const next = prev.slice();
-        next[id6] = next[id6] + 1;
+      setTrail((prev) => {
+        const filtered = prev.filter((x) => x.key !== key);
+        const next = [...filtered, { key, t: now }];
+        if (next.length > TRAIL_MAX) {
+          return next.slice(next.length - TRAIL_MAX);
+        }
         return next;
       });
-    }
-  };
+
+      if (!expanded) {
+        const card = mapToCard(row, col, cellSize);
+        if (!card) {
+          setHoveredCard(null);
+          return;
+        }
+        const id6 = card.r6 * COLS + card.c6;
+
+        setHoveredCard(id6);
+
+        setPulses((prev) => {
+          const next = prev.slice();
+          next[id6] = next[id6] + 1;
+          return next;
+        });
+      }
+    },
+    [expanded],
+  );
 
   const collapseGrid = useCallback(() => {
     const el = scrollRef.current;
@@ -209,21 +211,23 @@ export default function GridWithOverlay() {
     }, wait);
   }, [ROWS_GRID, COLS]);
 
-  const onClickExpandOverlay = (row: number, col: number, numCols: number, cellSize: number) => {
-    if (expanded) {
-      collapseGrid();
-      return;
-    }
-    const card = mapToCard(row, col, cellSize);
-    if (!card) return;
-    setOrigin({ r: card.r6, c: card.c6 });
-    setExpanded(true);
-  };
+  const onClickExpandOverlay = useCallback(
+    (row: number, col: number, numCols: number, cellSize: number) => {
+      if (expanded) {
+        collapseGrid();
+        return;
+      }
+      const card = mapToCard(row, col, cellSize);
+      if (!card) return;
+      setOrigin({ r: card.r6, c: card.c6 });
+      setExpanded(true);
+    },
+    [expanded, collapseGrid],
+  );
 
   return (
     <>
       <ScrollCursor scrollContainerRef={scrollRef} />
-      <ScrollProgress scrollRef={scrollRef} visible={expanded} />
       <div
         ref={scrollRef}
         data-scroll-container
@@ -241,7 +245,7 @@ export default function GridWithOverlay() {
           style={{
             height: "100vh",
             scrollSnapAlign: undefined,
-            backgroundColor: "var(--page)",
+            backgroundColor: "#030301",
           }}
         >
           <div
@@ -285,13 +289,13 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-semibold tracking-[-0.06em] leading-[0.9] text-gradient pb-[0.04em]"
+                        className="font-extrabold tracking-tight text-white"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
                       </span>
                       <span
-                        className={"font-semibold tracking-tight text-ink/70"}
+                        className={"font-extrabold tracking-tight text-white"}
                         style={{
                           fontSize: "clamp(16px, 3vw, 60px)",
                           fontFamily: "var(--font-nanum-brush-script)",
@@ -306,7 +310,7 @@ export default function GridWithOverlay() {
                   <SegmentedText row={r} col={c} cols={COLS} rows={ROWS_GRID}>
                     <div className="relative flex flex-col justify-center items-center -mb-14">
                       <img
-                        src="/logos/logo-black.svg"
+                        src="/logos/logo-white.svg"
                         alt=""
                         aria-hidden="true"
                         className="absolute pointer-events-none select-none"
@@ -319,13 +323,13 @@ export default function GridWithOverlay() {
                         }}
                       />
                       <span
-                        className="font-semibold tracking-[-0.06em] leading-[0.9] text-[#0a0a0a]"
+                        className="font-extrabold tracking-tight text-white"
                         style={{ fontSize: "clamp(56px, 14vw, 190px)" }}
                       >
                         QXENITH
                       </span>
                       <span
-                        className={"font-semibold tracking-tight text-[#0a0a0a]/80"}
+                        className={"font-extrabold tracking-tight text-white"}
                         style={{
                           fontSize: "clamp(16px, 3vw, 60px)",
                           fontFamily: "var(--font-nanum-brush-script)",
@@ -356,13 +360,12 @@ export default function GridWithOverlay() {
 
         {/* ── Connected sections ── */}
         {expanded && (
-          <div className="px-1.5" style={{ backgroundColor: "var(--page)" }}>
+          <div className="px-1.5" style={{ backgroundColor: "#030301" }}>
             <div
               className="w-full rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden relative"
               style={{
-                backgroundColor: "var(--surface)",
-                border: "1px solid rgba(255,255,255,0.084)",
-                ["--tube" as string]: TUBE_WIDTH,
+                backgroundColor: "#080F0F",
+                border: "1px solid rgba(255,255,255,0.06)",
               }}
             >
               <ServicesSection connected />
@@ -370,18 +373,15 @@ export default function GridWithOverlay() {
               <ProjectsSection connected />
               <ProcessSection connected />
 
-              {/* One continuous colour tube through the four sections above */}
-              <ColorTube />
-
               {/* Tube ending — smooth rounded bottom */}
               <div
                 className="w-full relative"
-                style={{ height: "80px", backgroundColor: "var(--surface)" }}
+                style={{ height: "80px", backgroundColor: "#080F0F" }}
               >
                 <div
                   className="absolute inset-x-0 bottom-0 h-full"
                   style={{
-                    background: "linear-gradient(to bottom, var(--surface), var(--page))",
+                    background: "linear-gradient(to bottom, #080F0F, #030301)",
                     borderRadius: "0 0 24px 24px",
                   }}
                 />
