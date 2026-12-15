@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { geistSans, geistMono, nanumBrushScript } from "./fonts";
 import "./globals.css";
 import CircleMenu from "@/components/CircleMenu";
 import { Analytics } from "@vercel/analytics/next";
 
 const SITE_URL = "https://qxenith.com";
+
+export const viewport: Viewport = {
+  themeColor: "#f3f3f0",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

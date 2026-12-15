@@ -14,10 +14,10 @@ const ROWS = 12;
 const RADIUS = 8;
 const ACTIVE_THRESHOLD = 0.05;
 
-// Always use a subtle light color (white) so it works on both dark and green faces
-const TRAIL_COLOR = { r: 255, g: 255, b: 255 };
+// Ink trail: visible on the white card faces and on the green ones
+const TRAIL_COLOR = { r: 10, g: 10, b: 10 };
 
-export default function Overlay({ trail, expanded, onCell, onClickExpand, onMouseLeave }: Props) {
+export default function Overlay({ trail, onCell, onClickExpand, onMouseLeave }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [dims, setDims] = useState({ cellSize: 0, numCols: 0 });
   const lastCell = useRef("");
