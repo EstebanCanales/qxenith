@@ -1,6 +1,4 @@
-export { default as ColorTube, TUBE_WIDTH } from "./ColorTube";
 export { default as DiagonalBars } from "./DiagonalBars";
-export { default as NumCircle } from "./NumCircle";
 export { Bands } from "./Bands";
 export type { Band, Seam } from "./Bands";
 export { useMarquee, useInView } from "./useMarquee";

@@ -27,25 +27,19 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-@keyframes footer-spin {
-  to {
-    transform: rotate(360deg);
-  }
+/* Small Swiss UI text: info header, captions, labels */
+.site-ui {
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+@media (min-width: 1024px) {
+  .site-ui { font-size: 13px; }
 }
 
-@keyframes footer-spin-reverse {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes footer-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+@keyframes stage-fill {
+  from { width: 0%; }
+  to { width: 100%; }
 }
 
 
