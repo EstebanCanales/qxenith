@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { geistSans, geistMono, nanumBrushScript } from "./fonts";
 import "./globals.css";
+import CircleMenu from "@/components/CircleMenu";
 import { Analytics } from "@vercel/analytics/next";
 
 const SITE_URL = "https://qxenith.com";
@@ -72,6 +73,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable}  ${nanumBrushScript.variable} antialiased`}
       >
+        <CircleMenu />
         {children}
         <Analytics />
       </body>
