@@ -39,9 +39,9 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
       id="services"
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
-        backgroundColor: "#080F0F",
-        border: connected ? "none" : "1px solid rgba(255,255,255,0.06)",
-        boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
+        backgroundColor: "var(--surface)",
+        border: connected ? "none" : "1px solid rgba(10,10,10,0.06)",
+        boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
       }}
     >
         {/* Intense top shadow — delimits the cut from above */}
@@ -50,7 +50,7 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
             className="absolute top-0 left-0 right-0 z-[4] pointer-events-none"
             style={{
               height: "clamp(80px, 15vh, 200px)",
-              background: "linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 40%, transparent 100%)",
+              background: "linear-gradient(to bottom, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.015) 40%, transparent 100%)",
             }}
           />
         )}
@@ -78,7 +78,7 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -87,17 +87,17 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
         <div className="relative z-10 flex flex-col h-full" style={{ padding: "clamp(24px, 4vw, 80px) calc(var(--tube, 0px) + clamp(20px, 3vw, 64px)) clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
           {/* Section header */}
           <div style={{ marginBottom: "clamp(16px, 3vw, 64px)" }}>
-            <span className="text-white/30 font-mono text-[10px] sm:text-xs lg:text-sm tracking-widest uppercase">
+            <span className="text-ink/30 font-mono text-[10px] sm:text-xs lg:text-sm tracking-widest uppercase">
               What we do
             </span>
             <h2
-              className="font-extrabold tracking-tight text-white mt-1 sm:mt-2"
+              className="font-extrabold tracking-tight text-ink mt-1 sm:mt-2"
               style={{ fontSize: "clamp(24px, 5vw, 64px)" }}
             >
               Services
             </h2>
             <span
-              className="text-white/40 block mt-0.5 sm:mt-1"
+              className="text-ink/40 block mt-0.5 sm:mt-1"
               style={{
                 fontSize: "clamp(12px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -115,8 +115,8 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
                 className="group relative rounded-lg sm:rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:scale-[1.02]"
                 style={{
                   padding: "clamp(10px, 2vw, 32px)",
-                  backgroundColor: "rgba(255,255,255,0.02)",
-                  border: "1px solid rgba(255,255,255,0.06)",
+                  backgroundColor: "rgba(10,10,10,0.02)",
+                  border: "1px solid rgba(10,10,10,0.06)",
                 }}
               >
                 {/* Accent line */}
@@ -131,21 +131,21 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
                 <div>
                   <span
                     className="font-mono text-[10px] sm:text-xs lg:text-sm font-bold"
-                    style={{ color: COLORS[s.colorIdx].color }}
+                    style={{ color: COLORS[s.colorIdx].contrast }}
                   >
                     {s.num}
                   </span>
-                  <h3 className="text-white font-bold text-sm sm:text-lg lg:text-xl mt-1 sm:mt-2">
+                  <h3 className="text-ink font-bold text-sm sm:text-lg lg:text-xl mt-1 sm:mt-2">
                     {s.title}
                   </h3>
                   <span
-                    className="text-white/30 text-[10px] sm:text-xs lg:text-sm block mt-0.5"
+                    className="text-ink/30 text-[10px] sm:text-xs lg:text-sm block mt-0.5"
                     style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                   >
                     {s.titleKr}
                   </span>
                 </div>
-                <p className="text-white/40 text-[11px] sm:text-xs lg:text-sm mt-2 sm:mt-3 leading-relaxed">
+                <p className="text-ink/40 text-[11px] sm:text-xs lg:text-sm mt-2 sm:mt-3 leading-relaxed">
                   {s.desc}
                 </p>
               </div>
@@ -160,7 +160,7 @@ export default function ServicesSection({ connected }: { connected?: boolean }) 
   return (
     <section
       className="min-h-screen flex flex-col justify-center px-1.5 py-1.5"
-      style={{ backgroundColor: "#030301" }}
+      style={{ backgroundColor: "var(--page)" }}
     >
       {inner}
     </section>

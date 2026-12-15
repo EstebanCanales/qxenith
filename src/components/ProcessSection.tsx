@@ -41,13 +41,13 @@ function StepCircle({ num, colorIdx }: { num: string; colorIdx: number }) {
         width: 44,
         height: 44,
         border: `2px solid ${COLORS[colorIdx].color}`,
-        backgroundColor: "rgba(8,15,15,0.95)",
-        boxShadow: `0 0 16px ${COLORS[colorIdx].color}33`,
+        backgroundColor: "var(--surface)",
+        boxShadow: `0 2px 10px ${COLORS[colorIdx].color}26`,
       }}
     >
       <span
         className="font-mono font-extrabold text-xs"
-        style={{ color: COLORS[colorIdx].color }}
+        style={{ color: COLORS[colorIdx].contrast }}
       >
         {num}
       </span>
@@ -61,9 +61,9 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
       id="process"
       className={`w-full min-h-[70vh] sm:h-screen overflow-hidden relative flex flex-col ${connected ? "" : "rounded-xl sm:rounded-2xl lg:rounded-3xl"}`}
       style={{
-        backgroundColor: "#080F0F",
-        border: connected ? "none" : "1px solid rgba(255,255,255,0.06)",
-        boxShadow: connected ? "none" : "inset 0 0 80px rgba(0,0,0,0.6)",
+        backgroundColor: "var(--surface)",
+        border: connected ? "none" : "1px solid rgba(10,10,10,0.06)",
+        boxShadow: connected ? "none" : "0 1px 3px rgba(10,10,10,0.04)",
       }}
     >
         {/* Dot grid */}
@@ -71,7 +71,7 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)",
+              "radial-gradient(rgba(10,10,10,0.03) 1px, transparent 1px)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -90,17 +90,17 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
         <div className="relative z-10 flex flex-col justify-end h-full" style={{ padding: "clamp(24px, 4vw, 80px) clamp(16px, 3vw, 64px)" }}>
           {/* Header */}
           <div className="shrink-0" style={{ marginBottom: "clamp(16px, 2vw, 32px)" }}>
-            <span className="text-white/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
+            <span className="text-ink/30 font-mono text-xs sm:text-sm tracking-widest uppercase">
               How we work
             </span>
             <h2
-              className="font-extrabold tracking-tight text-white mt-2"
+              className="font-extrabold tracking-tight text-ink mt-2"
               style={{ fontSize: "clamp(28px, 5vw, 64px)" }}
             >
               Our Process
             </h2>
             <span
-              className="text-white/40 block mt-1"
+              className="text-ink/40 block mt-1"
               style={{
                 fontSize: "clamp(14px, 2.5vw, 28px)",
                 fontFamily: "var(--font-nanum-brush-script)",
@@ -116,16 +116,16 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
               <div key={s.num} className="flex items-start gap-3">
                 <StepCircle num={s.num} colorIdx={s.colorIdx} />
                 <div>
-                  <h3 className="text-white font-bold text-sm sm:text-base lg:text-lg">
+                  <h3 className="text-ink font-bold text-sm sm:text-base lg:text-lg">
                     {s.title}
                   </h3>
                   <span
-                    className="text-white/25 text-xs sm:text-sm"
+                    className="text-ink/25 text-xs sm:text-sm"
                     style={{ fontFamily: "var(--font-nanum-brush-script)" }}
                   >
                     {s.titleKr}
                   </span>
-                  <p className="text-white/35 text-xs sm:text-sm mt-1 leading-relaxed">
+                  <p className="text-ink/35 text-xs sm:text-sm mt-1 leading-relaxed">
                     {s.desc}
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default function ProcessSection({ connected }: { connected?: boolean }) {
   return (
     <section
       className="min-h-screen flex flex-col justify-center px-1.5 py-1.5"
-      style={{ backgroundColor: "#030301" }}
+      style={{ backgroundColor: "var(--page)" }}
     >
       {inner}
     </section>

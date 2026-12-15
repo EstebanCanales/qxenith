@@ -127,7 +127,7 @@ export function pathLength(d: string): number {
 /* ------------------------------------------------------------------ */
 
 export function BadgeOnPath({
-  d, t, label, contrast, size, opacity = 0.8, scale = 1, glow, fade = 0.05, labelAlpha = 0.6,
+  d, t, label, contrast, size, opacity = 1, scale = 1, glow, fade = 0.05, labelAlpha = 0.6,
 }: {
   d: string;
   t: number;
@@ -163,17 +163,16 @@ export function BadgeOnPath({
         style={{
           width: size,
           height: size,
-          backgroundColor: contrast,
+          backgroundColor: "#ffffff",
           borderRadius: Math.min(4, size / 4),
-          filter: "brightness(0.85)",
+          boxShadow: glow ?? "0 1px 2px rgba(10,10,10,0.12)",
           transform: scale !== 1 ? `scale(${scale})` : undefined,
-          boxShadow: glow,
         }}
       >
         {showLabel && (
           <span
             className="font-mono font-bold leading-none"
-            style={{ fontSize: size * 0.4, color: `rgba(255,255,255,${labelAlpha})` }}
+            style={{ fontSize: size * 0.4, color: contrast, opacity: Math.min(1, labelAlpha + 0.3) }}
           >
             {label}
           </span>
